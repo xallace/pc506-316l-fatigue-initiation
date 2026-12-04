@@ -331,7 +331,7 @@ class StrainControlledCP316L:
         p_irr = p["p_irr_min"] + (p["p_irr_max"] - p["p_irr_min"]) * self.phi_psb
         normal_factor = 1.0 + p["k_normal"] * np.maximum(sigma_n, 0.0) / p["sigma_y_ref"]
         # Morrow / Tanaka-Mura nonlinear stored-energy scaling with local slip rate
-        slip_scale = (np.maximum(abs_dg / 5.0e-4, 1e-6)) ** 0.72
+        slip_scale = (np.maximum((abs_dg / max(dt, 1e-9)) / 8.0e-3, 1e-6)) ** 0.72
         dW_vol = 1.0e6 * np.abs(tau * dgamma) * slip_scale
         dG = p["xi_stored"] * p_irr * normal_factor * dW_vol * self.band_len
         self.G_acc += dG

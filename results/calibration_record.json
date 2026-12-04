@@ -1,0 +1,43 @@
+{
+  "v2_stress_controlled": {
+    "status": "Retained only as exploratory stress-controlled prototype; v2 290<->250 MPa two-step asymmetry retracted after joint convergence audit.",
+    "elastic_constants_source": "Ledbetter benchmark for AISI 316L RT (C11=207, C12=133, C44=117 GPa) cited in HAL hal-04542726 (2024)",
+    "calibration_method": "Manual physical-scale calibration strictly on constant-amplitude R=-1 response (no automated fit to raw CA specimen table); parameters frozen prior to all VA runs.",
+    "frozen_commit_note": "Frozen in initial submission (pc506_316l_model.py, seed=2026)."
+  },
+  "v3_strain_controlled_szlosarek_316l": {
+    "alloy": "AISI 316L (EN 1.4435), room temperature air, ASTM E606 total-strain control (R_eps = -1)",
+    "ca_calibration_source": "Szlosarek et al. (2025/2026), Phil. Mag. 106(7), Eqs. (8)-(9) Ramberg-Osgood cyclic curve at d=0.5 (K'=3342 MPa, n'=0.397, E=195 GPa, Rp0.2=390 MPa)",
+    "calibration_objective": "Match monotonic Rp0.2 (~390 MPa) and stabilized CA stress amplitudes across eps_a in {0.3%, 0.5%, 0.7%, 1.0%}; G_c calibrated strictly to CA LCF scale (~1,000-17,000 cycles across 1.0%-0.3%).",
+    "ca_fit_results": {
+      "Rp0.2_model_MPa": 336.8,
+      "Rp0.2_exp_MPa": 390.0,
+      "sigma_a_0.3pct": {
+        "model_MPa": 358.4,
+        "exp_RO_MPa": 262.8
+      },
+      "sigma_a_0.5pct": {
+        "model_MPa": 428.9,
+        "exp_RO_MPa": 343.3
+      },
+      "sigma_a_0.7pct": {
+        "model_MPa": 470.6,
+        "exp_RO_MPa": 405.3
+      },
+      "sigma_a_1.0pct": {
+        "model_MPa": 512.8,
+        "exp_RO_MPa": 480.0
+      },
+      "sigma_a_RMSE_MPa": 74.1
+    },
+    "parameter_freeze_record": "All parameters frozen prior to running the held-out Szlosarek VA 1,000-cycle rising/drop blocks (Mode A compression transition and Mode B tension transition); zero VA refitting performed."
+  },
+  "v3_strain_controlled_asm_table65_304": {
+    "alloy": "Annealed 304 SS, RT air (Manson & Hailu / ASM Ch. 6 Table 6.5, p. 150)",
+    "ca_calibration_anchors": {
+      "delta_eps_4.25pct_N1": 100,
+      "delta_eps_0.84pct_N2": 15000
+    },
+    "calibration_method": "Single-scalar G_c anchored strictly to CA delta_eps=4.25% (N1=100 -> G_c=7255 J/m^2); frozen before predicting all 9 held-out two-level Hi-Lo tests."
+  }
+}
