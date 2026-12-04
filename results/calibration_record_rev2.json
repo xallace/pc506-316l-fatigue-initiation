@@ -12,11 +12,11 @@
         "sigma_ln_d": 0.35
       },
       "calibrated_parameters": {
-        "tau_0_MPa": 48.0,
-        "K_f": 25.0,
+        "tau_0_MPa": 52.0,
+        "K_f": 28.0,
         "beta_cs": 0.2,
         "tau_cs_MPa": 105.0,
-        "G_c_J_m2": 320.0
+        "G_c_J_m2": 260.0
       },
       "method": "Manual constant-amplitude calibration against 316L room-temperature elastic/yield properties and CA S-N order of magnitude (225-290 MPa); parameters frozen before all two-step, overload, and random-block runs. No automated global optimizer was used."
     },

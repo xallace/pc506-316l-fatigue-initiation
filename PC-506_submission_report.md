@@ -59,6 +59,24 @@ All values below are from the converged `sub32_tol010` run (`results/per_grain_e
   - Cohort: **90** grains uncensored in both OL and CA250, **6** crossed only under OL, **0** censored only under OL, **24** right-censored in both.
   - KM $N_{50}$ ratio = **1.030** (`7,664 / 7,444`); grain-wise paired uncensored median = **1.014** (IQR `0.987–1.040`).
 
+### Cross-Platform Reproduction of the Part-A Sweep
+The values in Sections 2–3 come from the original run of `src/pc506_revision2_convergence_and_cohorts.py` (Gemini code-execution sandbox, 544 s; library versions not recorded). An independent re-run of the same script on Windows 11 x86_64 (Python 3.12.10, NumPy 2.5.3; 28 min) is committed in `results/platform_check_win/`.
+
+- **Identical to all printed digits:** the exact-stepping benchmarks ($N_{50} = 629 / 970 / 1{,}072$ for `n_sub` = 16 / 32 / 64), the CA 290 MPa $N_{50}$ of all five grid configurations, and the random-block $N_{50}$ (2,683).
+- **Shifted:** quantities that depend on the 250 MPa runs.
+
+| `sub32_tol010` quantity | Original run | Windows re-run |
+| :--- | :--- | :--- |
+| CA 250 MPa KM $N_{50}$ (crossed / 120) | 7,444 (90) | 7,476 (91) |
+| Hi–Lo $D_{\text{unc}}$ median (uncensored cohort) | 1.013 (81) | 1.009 (82) |
+| Lo–Hi $D_{\text{unc}}$ median (uncensored cohort) | 1.044 (31) | 1.010 (33) |
+| Hi–Lo median bounds, all grains at risk after Block 1 | [0.972, 1.001] | [0.956, 0.999] |
+| Lo–Hi median bounds, all grains at risk after Block 1 | [1.057, 1.075] | [1.034, 1.071] |
+| Single OL KM $N_{50}$ ratio | 1.030 | 1.024 |
+| Single OL grain-wise paired median | 1.014 | 1.016 |
+
+At the coarser grid points the shifts are larger (Single OL $N_{50}$ ratio 1.067 → 1.187 at `sub32_tol060` and 1.009 → 1.064 at `sub64_tol025`; CA 250 MPa $N_{50}$ 10,779 → 8,966 at `sub32_tol060`). We attribute the spread to the floating-point sensitivity of the adaptive cycle jump near the PSB-nucleation threshold at 250 MPa ($\tau_{\text{psb,nuc}} = 106\text{ MPa}$), already noted for the initial submission; it has not been isolated further. The conclusions of Sections 2–3 hold in both runs (converged two-step grain-level Miner sums 1.009–1.044, single-overload $N_{50}$ ratio 1.02–1.03), but values quoted to three decimals carry this platform spread. The Revision-2 Part B outputs (v3 full-block stresses) agree within 0.28 MPa.
+
 ## 4. Calibration, Strain-Time Convention, Full-Block Stresses & 304 SS Baseline Decomposition (Point 4)
 - **Calibration & strain-time convention:** Documented in full in `results/calibration_record_rev2.json` (piecewise-linear triangular strain ramp, `dt = 1/n_sub`, `start_phase="comp"` vs. `"tens"`, 1-indexed Cycles 1–1000 = Block 1 and 1001–2000 = Block 2, manual CA-only calibration with CA $\sigma_a$ RMSE $= 74.1\text{ MPa}$).
 - **Szlosarek 316L full-block stresses & OPARA-830 status:** Full 10-step Block-1 and Block-2 $\sigma_a$ and $\sigma_m$ tables for both compression- and tension-domain transitions are exported in `results/v3_full_block_stresses.csv` and plotted in `figures/pc506_v3_blind_validation.png`. The deposited OPARA-830 archive (`https://doi.org/10.25532/OPARA-830`, `opara.zih.tu-dresden.de`) returned server-side `HTTP 503` / `/home` HTML redirects on `2026-12-04`, preventing direct cycle-by-cycle overlay against the raw OPARA-830 CSVs; all quantitative comparisons are therefore anchored to published values in Szlosarek et al. (2025/2026).
@@ -147,10 +165,11 @@ pip install -r requirements.txt
 python src/pc506_316l_model.py               # v2 stress-controlled model -> results/pc506_316l_v2_results.json, figures/pc506_316l_v2_sensitivity.png
 python src/pc506_revision1_verification.py   # Revision-1 audit -> results/convergence_study.json, results/per_grain_events.csv, results/loading_schedules.json
 python src/pc506_316l_v3_blind_validation.py # v3 strain-controlled model -> results/pc506_v3_blind_validation.json, figures/pc506_v3_blind_validation.png
+python src/pc506_revision2_convergence_and_cohorts.py  # Revision-2 Part A -> results/factored_convergence_and_cohorts.json, results/per_grain_events_rev2.csv, results/calibration_record_rev2.json
 python src/pc506_revision2_v3_audit.py       # Revision-2 Part B -> results/v3_full_block_stresses.csv, results/v3_full_blocks_and_304_decomposition.json, both Revision-2 figures
 ```
 
-`src/pc506_revision2_v3_audit.py` reads `results/factored_convergence_and_cohorts.json` (Revision-2 Part A) and overwrites `figures/pc506_v3_blind_validation.png` and `figures/pc506_316l_results.png`.
+Part A takes about 9 min (original run) to 28 min (Windows test machine); its 250 MPa-dependent outputs vary slightly by platform (Section 3). Run Part A before Part B: `src/pc506_revision2_v3_audit.py` reads `results/factored_convergence_and_cohorts.json` and overwrites `figures/pc506_v3_blind_validation.png` and `figures/pc506_316l_results.png`.
 
 ## References
 
