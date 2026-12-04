@@ -1,0 +1,60 @@
+{
+  "revision": "revision-2",
+  "calibration_procedure": {
+    "v2_stress_controlled_316L": {
+      "literature_fixed_constants": {
+        "C11_GPa": 207.0,
+        "C12_GPa": 133.0,
+        "C44_GPa": 117.0,
+        "b_m": 2.5e-10,
+        "alpha_taylor": 0.3,
+        "mean_d_grain_um": 45.0,
+        "sigma_ln_d": 0.35
+      },
+      "calibrated_parameters": {
+        "tau_0_MPa": 48.0,
+        "K_f": 25.0,
+        "beta_cs": 0.2,
+        "tau_cs_MPa": 105.0,
+        "G_c_J_m2": 320.0
+      },
+      "method": "Manual constant-amplitude calibration against 316L room-temperature elastic/yield properties and CA S-N order of magnitude (225-290 MPa); parameters frozen before all two-step, overload, and random-block runs. No automated global optimizer was used."
+    },
+    "v3_strain_controlled_szlosarek_316L": {
+      "source_targets": "Szlosarek et al. (2025/2026), Phil. Mag. 106(7), DOI 10.1080/14786435.2025.2533966 (EN 1.4435, E=195 GPa, Rp0.2=390 MPa, CA Ramberg-Osgood Eqs. 8-9 at d=0.5: K'=3342 MPa, n'=0.397).",
+      "method": "Manual CA-only parameter tuning of tau_0 (46 MPa), K_f (22), two-component Armstrong-Frederick back-stress (c_chi1=16000, d_chi1=450, c_chi2=2600, d_chi2=58), H_bz (18000 MPa), and G_c (18500 J/m2). All parameters frozen strictly before variable-amplitude (VA) block runs.",
+      "ca_fit_residuals": {
+        "Rp02_model_MPa": 336.8,
+        "Rp02_exp_MPa": 390.0,
+        "CA_sigma_a_RMSE_MPa_0p3_to_1p0pct": 74.1,
+        "note": "Model over-predicts CA stress amplitudes by +33 to +96 MPa across 0.3%-1.0% strain; no VA data were used to adjust these parameters."
+      }
+    },
+    "v3_strain_controlled_asm_304": {
+      "source_targets": "Manson & Halford / ASM Handbook Ch. 6 Table 6.5 (2006), p. 150, DOI 10.31399/asm.tb.fdsm.t69870123.",
+      "method": "Held all 316L constitutive parameters fixed except tau_0=52.0 MPa, then scaled G_c by a single scalar factor to match the high-strain CA anchor N50(4.25%)=100 cycles (yielding G_c=7255 J/m2, N50(4.25%)=95.4 cycles). No low-amplitude slope refitting was performed.",
+      "ca_baseline_error_at_0p84pct": {
+        "N50_model_CA": 3002.8,
+        "N_exp_CA": 15000.0,
+        "ratio_model_over_exp": 0.2002,
+        "qualification": "This 5.0x CA low-amplitude baseline under-prediction accounts for the majority of the raw 2.3-7.5x under-prediction across ASM Table 6.5; once normalized by N2_CA, Tests 1-5 fall within 0.73x-1.39x of experiment."
+      }
+    }
+  },
+  "strain_time_convention": {
+    "waveform": "Symmetric piecewise-linear triangular uniaxial total-strain ramp with n_sub equal substeps per full cycle (dt = 1.0 / n_sub, dimensionless cycle-fraction time).",
+    "sign_convention": "Positive strain/stress = tension; negative = compression.",
+    "cycle_indexing": "1-indexed: Block 1 = Cycles 1-1000 (10 rising steps of 100 cycles each, eps_a = 0.1%, 0.2%, ..., 1.0%); Block 2 = Cycles 1001-2000 (drop from 1.0% to 0.1% at Cycle 1001, then rising 0.1% -> 1.0%).",
+    "start_phase_and_transition": {
+      "compression_transition": "Initial ramp 0 -> -eps_a (8 substeps), then each cycle traverses -eps_a -> +eps_a -> -eps_a. Step-down from 1.0% to 0.1% occurs from the compressive peak (-1.0% -> -0.1% in 8 substeps), generating a positive (tensile) mean stress jump at Cycle 1001-1002.",
+      "tension_transition": "Mirror image: initial ramp 0 -> +eps_a, cycles traverse +eps_a -> -eps_a -> +eps_a, step-down occurs from tensile peak (+1.0% -> +0.1%), generating an exact negative mirror mean-stress jump."
+    },
+    "stored_energy_dt_scaling": "Per-substep stored energy increment uses rate-normalized |dgamma / dt|^0.72 * dt to preserve step-size invariance (n_sub=16 vs 32 median G error = 5.54% over 2,000 exact cycles)."
+  },
+  "opara830_access_status": {
+    "doi": "10.25532/OPARA-830",
+    "checked_utc": "2026-12-04T19:20Z",
+    "http_status": "HTTP 503 Service Unavailable on DSpace REST API and /home HTML redirect on browser download links",
+    "mitigation": "Full 2,000-cycle model stress histories across all 10 steps of Blocks 1 & 2 are exported in results/v3_full_block_stresses.csv for immediate cycle-by-cycle overlay once OPARA-830 bitstreams are restored."
+  }
+}
