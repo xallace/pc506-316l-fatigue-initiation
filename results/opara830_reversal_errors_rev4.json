@@ -1,0 +1,1555 @@
+{
+  "script": "src/pc506_revision4_opara830_reversals.py",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "source_dataset": {
+    "name": "OPARA-830: Variable total strain amplitude loading of 316L (TU Bergakademie Freiberg)",
+    "doi": "10.25532/OPARA-830",
+    "license": "CC BY-NC-SA 4.0",
+    "raw_files": {
+      "constant_amplitude.zip": {
+        "bytes": 58919752,
+        "sha256": "95bac50f7f853b3856cad2b8a263d4f629d4bf6032077a9edfc9eecaab2c93d7"
+      },
+      "variable_amplitude.zip": {
+        "bytes": 219788857,
+        "sha256": "b648e0038f62cb583d2d42287c281d0dcebac9a15eb0494a818c9ca430cda706"
+      }
+    },
+    "files_used": [
+      "variable_0_1_1_trans_comp_peaks.txt",
+      "variable_0_1_1_trans_tension_peaks.txt"
+    ],
+    "dataset_readme_note": "variable_amplitude/readme.txt: in variable_0_1_1_trans_tension the stress was calculated wrong in the first 100 cycles and corrected afterwards; a small discontinuity at cycle 100 can come from the correction.",
+    "extract": "data/opara830_va_reversals_c1-2000.csv (reversal rows of cycles 1-2000, values unchanged)"
+  },
+  "pairing": {
+    "experiment": "cycle N = reversal labelled N + reversal labelled N + 0.5 (*_peaks.txt)",
+    "model": "cycle N = stress at substep 8 (reversal N) and substep 16 (reversal N + 0.5) of the 16 substeps; trans_comp/mode comp: N tensile, N + 0.5 compressive; trans_tension/mode tens: N compressive, N + 0.5 tensile (same order as the experiment)",
+    "sigma_a": "(sigma at tensile reversal - sigma at compressive reversal)/2",
+    "sigma_m": "(sigma at tensile reversal + sigma at compressive reversal)/2",
+    "bias": "mean(model - experiment)",
+    "model_strain_amplitude": "nominal 0.1 %..1.0 %; the experiment's reversal strains are in the CSV",
+    "rev3_comparison": "*_loopmaxmin_rev3 = Revision-3 definition (max/min over all 16 substeps of a cycle)"
+  },
+  "modes": {
+    "compression_transition": {
+      "n_cycles_compared": 2000,
+      "windows": {
+        "block1_cycles_1_1000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 78.17,
+            "bias_MPa": 74.31,
+            "mae_MPa": 74.31,
+            "n_cycles": 1000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 9.73,
+            "bias_MPa": -2.49,
+            "mae_MPa": 7.22,
+            "n_cycles": 1000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 78.78,
+            "bias_MPa": 71.82,
+            "mae_MPa": 71.83,
+            "n_cycles": 1000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 78.78,
+            "bias_MPa": -76.8,
+            "mae_MPa": 76.8,
+            "n_cycles": 1000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 78.17,
+            "bias_MPa": 74.31,
+            "mae_MPa": 74.31,
+            "n_cycles": 1000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 9.73,
+            "bias_MPa": -2.49,
+            "mae_MPa": 7.22,
+            "n_cycles": 1000
+          }
+        },
+        "block2_cycles_1001_2000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 57.28,
+            "bias_MPa": 53.12,
+            "mae_MPa": 53.12,
+            "n_cycles": 1000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 20.29,
+            "bias_MPa": -5.85,
+            "mae_MPa": 12.09,
+            "n_cycles": 1000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 59.89,
+            "bias_MPa": 47.27,
+            "mae_MPa": 52.45,
+            "n_cycles": 1000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 61.64,
+            "bias_MPa": -58.97,
+            "mae_MPa": 58.98,
+            "n_cycles": 1000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 57.5,
+            "bias_MPa": 53.27,
+            "mae_MPa": 53.27,
+            "n_cycles": 1000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 20.61,
+            "bias_MPa": -5.99,
+            "mae_MPa": 12.18,
+            "n_cycles": 1000
+          }
+        },
+        "relaxation_window_1001_1400": {
+          "amplitude_reversal": {
+            "rmse_MPa": 30.65,
+            "bias_MPa": 29.13,
+            "mae_MPa": 29.13,
+            "n_cycles": 400
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 31.4,
+            "bias_MPa": -22.33,
+            "mae_MPa": 22.49,
+            "n_cycles": 400
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 24.26,
+            "bias_MPa": 6.79,
+            "mae_MPa": 19.74,
+            "n_cycles": 400
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 57.11,
+            "bias_MPa": -51.46,
+            "mae_MPa": 51.48,
+            "n_cycles": 400
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 31.66,
+            "bias_MPa": 29.48,
+            "mae_MPa": 29.48,
+            "n_cycles": 400
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 31.91,
+            "bias_MPa": -22.68,
+            "mae_MPa": 22.73,
+            "n_cycles": 400
+          }
+        },
+        "all_cycles_1_2000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 68.53,
+            "bias_MPa": 63.72,
+            "mae_MPa": 63.72,
+            "n_cycles": 2000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 15.91,
+            "bias_MPa": -4.17,
+            "mae_MPa": 9.65,
+            "n_cycles": 2000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 69.97,
+            "bias_MPa": 59.55,
+            "mae_MPa": 62.14,
+            "n_cycles": 2000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 70.73,
+            "bias_MPa": -67.89,
+            "mae_MPa": 67.89,
+            "n_cycles": 2000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 68.62,
+            "bias_MPa": 63.79,
+            "mae_MPa": 63.79,
+            "n_cycles": 2000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 16.11,
+            "bias_MPa": -4.24,
+            "mae_MPa": 9.7,
+            "n_cycles": 2000
+          }
+        }
+      },
+      "per_step": [
+        {
+          "block": 1,
+          "cycles": "1-100",
+          "eps_a_nominal_pct": 0.1,
+          "amplitude": {
+            "rmse_MPa": 19.44,
+            "bias_MPa": 19.43,
+            "mae_MPa": 19.43,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 15.92,
+            "bias_MPa": -15.81,
+            "mae_MPa": 15.81,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            0.4,
+            16.8
+          ],
+          "model_sigma_m_first_last": [
+            -0.1,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "101-200",
+          "eps_a_nominal_pct": 0.2,
+          "amplitude": {
+            "rmse_MPa": 47.88,
+            "bias_MPa": 47.79,
+            "mae_MPa": 47.79,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 22.52,
+            "bias_MPa": -22.36,
+            "mae_MPa": 22.36,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            26.6,
+            19.6
+          ],
+          "model_sigma_m_first_last": [
+            -7.0,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "201-300",
+          "eps_a_nominal_pct": 0.3,
+          "amplitude": {
+            "rmse_MPa": 62.73,
+            "bias_MPa": 62.59,
+            "mae_MPa": 62.59,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 8.15,
+            "bias_MPa": -8.04,
+            "mae_MPa": 8.04,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            10.1,
+            6.7
+          ],
+          "model_sigma_m_first_last": [
+            -5.3,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "301-400",
+          "eps_a_nominal_pct": 0.4,
+          "amplitude": {
+            "rmse_MPa": 77.0,
+            "bias_MPa": 76.94,
+            "mae_MPa": 76.94,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 2.37,
+            "bias_MPa": -2.27,
+            "mae_MPa": 2.27,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            2.3,
+            1.0
+          ],
+          "model_sigma_m_first_last": [
+            -4.4,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "401-500",
+          "eps_a_nominal_pct": 0.5,
+          "amplitude": {
+            "rmse_MPa": 90.32,
+            "bias_MPa": 90.29,
+            "mae_MPa": 90.29,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 1.13,
+            "bias_MPa": 0.89,
+            "mae_MPa": 1.0,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -0.4,
+            -1.8
+          ],
+          "model_sigma_m_first_last": [
+            -3.5,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "501-600",
+          "eps_a_nominal_pct": 0.6,
+          "amplitude": {
+            "rmse_MPa": 97.86,
+            "bias_MPa": 97.85,
+            "mae_MPa": 97.85,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 2.61,
+            "bias_MPa": 2.58,
+            "mae_MPa": 2.58,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.1,
+            -2.0
+          ],
+          "model_sigma_m_first_last": [
+            -2.7,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "601-700",
+          "eps_a_nominal_pct": 0.7,
+          "amplitude": {
+            "rmse_MPa": 99.22,
+            "bias_MPa": 99.21,
+            "mae_MPa": 99.21,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.57,
+            "bias_MPa": 3.53,
+            "mae_MPa": 3.53,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -2.9,
+            -4.7
+          ],
+          "model_sigma_m_first_last": [
+            -2.4,
+            -0.1
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "701-800",
+          "eps_a_nominal_pct": 0.8,
+          "amplitude": {
+            "rmse_MPa": 94.28,
+            "bias_MPa": 94.23,
+            "mae_MPa": 94.23,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.69,
+            "bias_MPa": 4.67,
+            "mae_MPa": 4.67,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -5.2,
+            -5.2
+          ],
+          "model_sigma_m_first_last": [
+            -2.4,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "801-900",
+          "eps_a_nominal_pct": 0.9,
+          "amplitude": {
+            "rmse_MPa": 84.12,
+            "bias_MPa": 84.01,
+            "mae_MPa": 84.01,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 5.64,
+            "bias_MPa": 5.62,
+            "mae_MPa": 5.62,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -5.6,
+            -5.3
+          ],
+          "model_sigma_m_first_last": [
+            -2.2,
+            -0.3
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "901-1000",
+          "eps_a_nominal_pct": 1.0,
+          "amplitude": {
+            "rmse_MPa": 70.92,
+            "bias_MPa": 70.76,
+            "mae_MPa": 70.76,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 6.33,
+            "bias_MPa": 6.31,
+            "mae_MPa": 6.31,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -6.5,
+            -6.7
+          ],
+          "model_sigma_m_first_last": [
+            -1.8,
+            -0.0
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1001-1100",
+          "eps_a_nominal_pct": 0.1,
+          "amplitude": {
+            "rmse_MPa": 17.01,
+            "bias_MPa": 17.0,
+            "mae_MPa": 17.0,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 12.35,
+            "bias_MPa": -11.22,
+            "mae_MPa": 11.86,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            209.2,
+            198.3
+          ],
+          "model_sigma_m_first_last": [
+            233.1,
+            184.8
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1101-1200",
+          "eps_a_nominal_pct": 0.2,
+          "amplitude": {
+            "rmse_MPa": 33.86,
+            "bias_MPa": 33.85,
+            "mae_MPa": 33.85,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 58.99,
+            "bias_MPa": -58.84,
+            "mae_MPa": 58.84,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            110.0,
+            71.5
+          ],
+          "model_sigma_m_first_last": [
+            84.6,
+            12.9
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1201-1300",
+          "eps_a_nominal_pct": 0.3,
+          "amplitude": {
+            "rmse_MPa": 25.13,
+            "bias_MPa": 24.89,
+            "mae_MPa": 24.89,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 17.28,
+            "bias_MPa": -16.83,
+            "mae_MPa": 16.83,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            47.9,
+            17.1
+          ],
+          "model_sigma_m_first_last": [
+            9.4,
+            4.1
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1301-1400",
+          "eps_a_nominal_pct": 0.4,
+          "amplitude": {
+            "rmse_MPa": 41.13,
+            "bias_MPa": 40.76,
+            "mae_MPa": 40.76,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.37,
+            "bias_MPa": -2.44,
+            "mae_MPa": 2.44,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            13.4,
+            1.4
+          ],
+          "model_sigma_m_first_last": [
+            -1.1,
+            1.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1401-1500",
+          "eps_a_nominal_pct": 0.5,
+          "amplitude": {
+            "rmse_MPa": 59.9,
+            "bias_MPa": 59.78,
+            "mae_MPa": 59.78,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 2.64,
+            "bias_MPa": 2.51,
+            "mae_MPa": 2.55,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            0.2,
+            -2.0
+          ],
+          "model_sigma_m_first_last": [
+            -2.1,
+            0.8
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1501-1600",
+          "eps_a_nominal_pct": 0.6,
+          "amplitude": {
+            "rmse_MPa": 73.08,
+            "bias_MPa": 73.06,
+            "mae_MPa": 73.06,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.15,
+            "bias_MPa": 4.12,
+            "mae_MPa": 4.12,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.5,
+            -3.5
+          ],
+          "model_sigma_m_first_last": [
+            -2.3,
+            0.6
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1601-1700",
+          "eps_a_nominal_pct": 0.7,
+          "amplitude": {
+            "rmse_MPa": 77.82,
+            "bias_MPa": 77.81,
+            "mae_MPa": 77.81,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 5.08,
+            "bias_MPa": 5.06,
+            "mae_MPa": 5.06,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -4.3,
+            -5.1
+          ],
+          "model_sigma_m_first_last": [
+            -1.9,
+            0.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1701-1800",
+          "eps_a_nominal_pct": 0.8,
+          "amplitude": {
+            "rmse_MPa": 76.16,
+            "bias_MPa": 76.11,
+            "mae_MPa": 76.11,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 6.01,
+            "bias_MPa": 5.99,
+            "mae_MPa": 5.99,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -5.9,
+            -5.4
+          ],
+          "model_sigma_m_first_last": [
+            -2.0,
+            0.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1801-1900",
+          "eps_a_nominal_pct": 0.9,
+          "amplitude": {
+            "rmse_MPa": 69.16,
+            "bias_MPa": 69.06,
+            "mae_MPa": 69.06,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 6.3,
+            "bias_MPa": 6.28,
+            "mae_MPa": 6.28,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -6.5,
+            -6.7
+          ],
+          "model_sigma_m_first_last": [
+            -1.8,
+            -0.0
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1901-2000",
+          "eps_a_nominal_pct": 1.0,
+          "amplitude": {
+            "rmse_MPa": 59.05,
+            "bias_MPa": 58.91,
+            "mae_MPa": 58.91,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 6.89,
+            "bias_MPa": 6.88,
+            "mae_MPa": 6.88,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -6.8,
+            -7.1
+          ],
+          "model_sigma_m_first_last": [
+            -1.9,
+            0.1
+          ]
+        }
+      ],
+      "spot_cycles": {
+        "1": {
+          "model_sa": 194.9,
+          "model_sm": -0.1,
+          "exp_sa": 171.0,
+          "exp_sm": 0.4,
+          "model_sa_loopmaxmin_rev3": 194.9,
+          "model_sm_loopmaxmin_rev3": -0.1
+        },
+        "2": {
+          "model_sa": 194.9,
+          "model_sm": -0.0,
+          "exp_sa": 176.3,
+          "exp_sm": 10.2,
+          "model_sa_loopmaxmin_rev3": 194.9,
+          "model_sm_loopmaxmin_rev3": -0.0
+        },
+        "100": {
+          "model_sa": 195.0,
+          "model_sm": -0.0,
+          "exp_sa": 175.7,
+          "exp_sm": 16.8,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": -0.0
+        },
+        "101": {
+          "model_sa": 285.3,
+          "model_sm": -7.0,
+          "exp_sa": 256.3,
+          "exp_sm": 26.6,
+          "model_sa_loopmaxmin_rev3": 285.3,
+          "model_sm_loopmaxmin_rev3": -7.0
+        },
+        "999": {
+          "model_sa": 511.2,
+          "model_sm": 0.2,
+          "exp_sa": 446.6,
+          "exp_sm": -6.3,
+          "model_sa_loopmaxmin_rev3": 511.2,
+          "model_sm_loopmaxmin_rev3": 0.2
+        },
+        "1000": {
+          "model_sa": 511.3,
+          "model_sm": -0.0,
+          "exp_sa": 446.7,
+          "exp_sm": -6.7,
+          "model_sa_loopmaxmin_rev3": 511.3,
+          "model_sm_loopmaxmin_rev3": -0.0
+        },
+        "1001": {
+          "model_sa": 195.3,
+          "model_sm": 233.1,
+          "exp_sa": 176.1,
+          "exp_sm": 209.2,
+          "model_sa_loopmaxmin_rev3": 335.8,
+          "model_sm_loopmaxmin_rev3": 92.6
+        },
+        "1002": {
+          "model_sa": 195.0,
+          "model_sm": 208.2,
+          "exp_sa": 177.0,
+          "exp_sm": 201.9,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": 208.2
+        },
+        "1003": {
+          "model_sa": 195.0,
+          "model_sm": 200.5,
+          "exp_sa": 176.8,
+          "exp_sm": 198.7,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": 200.5
+        },
+        "1150": {
+          "model_sa": 336.0,
+          "model_sm": 14.0,
+          "exp_sa": 302.1,
+          "exp_sm": 73.7,
+          "model_sa_loopmaxmin_rev3": 336.0,
+          "model_sm_loopmaxmin_rev3": 14.0
+        },
+        "1350": {
+          "model_sa": 422.3,
+          "model_sm": 1.6,
+          "exp_sa": 381.0,
+          "exp_sm": 3.3,
+          "model_sa_loopmaxmin_rev3": 422.3,
+          "model_sm_loopmaxmin_rev3": 1.6
+        },
+        "1400": {
+          "model_sa": 421.8,
+          "model_sm": 1.4,
+          "exp_sa": 373.5,
+          "exp_sm": 1.4,
+          "model_sa_loopmaxmin_rev3": 421.8,
+          "model_sm_loopmaxmin_rev3": 1.4
+        }
+      }
+    },
+    "tension_transition": {
+      "n_cycles_compared": 2000,
+      "windows": {
+        "block1_cycles_1_1000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 74.76,
+            "bias_MPa": 70.75,
+            "mae_MPa": 70.75,
+            "n_cycles": 1000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 8.69,
+            "bias_MPa": -2.86,
+            "mae_MPa": 6.02,
+            "n_cycles": 1000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 74.66,
+            "bias_MPa": 67.89,
+            "mae_MPa": 67.89,
+            "n_cycles": 1000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 75.86,
+            "bias_MPa": -73.61,
+            "mae_MPa": 73.61,
+            "n_cycles": 1000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 74.76,
+            "bias_MPa": 70.75,
+            "mae_MPa": 70.75,
+            "n_cycles": 1000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 8.69,
+            "bias_MPa": -2.86,
+            "mae_MPa": 6.02,
+            "n_cycles": 1000
+          }
+        },
+        "block2_cycles_1001_2000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 55.77,
+            "bias_MPa": 51.54,
+            "mae_MPa": 51.54,
+            "n_cycles": 1000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 20.9,
+            "bias_MPa": 10.61,
+            "mae_MPa": 11.7,
+            "n_cycles": 1000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 66.03,
+            "bias_MPa": 62.15,
+            "mae_MPa": 62.15,
+            "n_cycles": 1000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 52.29,
+            "bias_MPa": -40.93,
+            "mae_MPa": 47.18,
+            "n_cycles": 1000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 55.99,
+            "bias_MPa": 51.68,
+            "mae_MPa": 51.68,
+            "n_cycles": 1000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 21.24,
+            "bias_MPa": 10.75,
+            "mae_MPa": 11.8,
+            "n_cycles": 1000
+          }
+        },
+        "relaxation_window_1001_1400": {
+          "amplitude_reversal": {
+            "rmse_MPa": 29.02,
+            "bias_MPa": 27.57,
+            "mae_MPa": 27.57,
+            "n_cycles": 400
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 32.73,
+            "bias_MPa": 21.04,
+            "mae_MPa": 23.76,
+            "n_cycles": 400
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 56.71,
+            "bias_MPa": 48.6,
+            "mae_MPa": 48.62,
+            "n_cycles": 400
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 24.73,
+            "bias_MPa": -6.53,
+            "mae_MPa": 22.16,
+            "n_cycles": 400
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 30.07,
+            "bias_MPa": 27.92,
+            "mae_MPa": 27.92,
+            "n_cycles": 400
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 33.27,
+            "bias_MPa": 21.39,
+            "mae_MPa": 24.01,
+            "n_cycles": 400
+          }
+        },
+        "all_cycles_1_2000": {
+          "amplitude_reversal": {
+            "rmse_MPa": 65.95,
+            "bias_MPa": 61.14,
+            "mae_MPa": 61.14,
+            "n_cycles": 2000
+          },
+          "mean_stress_reversal": {
+            "rmse_MPa": 16.01,
+            "bias_MPa": 3.87,
+            "mae_MPa": 8.86,
+            "n_cycles": 2000
+          },
+          "tensile_reversal_stress": {
+            "rmse_MPa": 70.48,
+            "bias_MPa": 65.02,
+            "mae_MPa": 65.02,
+            "n_cycles": 2000
+          },
+          "compressive_reversal_stress": {
+            "rmse_MPa": 65.15,
+            "bias_MPa": -57.27,
+            "mae_MPa": 60.4,
+            "n_cycles": 2000
+          },
+          "amplitude_loopmaxmin_rev3": {
+            "rmse_MPa": 66.05,
+            "bias_MPa": 61.21,
+            "mae_MPa": 61.21,
+            "n_cycles": 2000
+          },
+          "mean_stress_loopmaxmin_rev3": {
+            "rmse_MPa": 16.23,
+            "bias_MPa": 3.94,
+            "mae_MPa": 8.91,
+            "n_cycles": 2000
+          }
+        }
+      },
+      "per_step": [
+        {
+          "block": 1,
+          "cycles": "1-100",
+          "eps_a_nominal_pct": 0.1,
+          "amplitude": {
+            "rmse_MPa": 16.82,
+            "bias_MPa": 16.82,
+            "mae_MPa": 16.82,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 12.64,
+            "bias_MPa": -12.57,
+            "mae_MPa": 12.57,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            4.7,
+            15.6
+          ],
+          "model_sigma_m_first_last": [
+            0.1,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "101-200",
+          "eps_a_nominal_pct": 0.2,
+          "amplitude": {
+            "rmse_MPa": 43.7,
+            "bias_MPa": 43.61,
+            "mae_MPa": 43.61,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 21.79,
+            "bias_MPa": -21.66,
+            "mae_MPa": 21.66,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            33.5,
+            19.2
+          ],
+          "model_sigma_m_first_last": [
+            7.0,
+            -0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "201-300",
+          "eps_a_nominal_pct": 0.3,
+          "amplitude": {
+            "rmse_MPa": 58.01,
+            "bias_MPa": 57.87,
+            "mae_MPa": 57.87,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 7.84,
+            "bias_MPa": -7.73,
+            "mae_MPa": 7.73,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            14.6,
+            6.7
+          ],
+          "model_sigma_m_first_last": [
+            5.3,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "301-400",
+          "eps_a_nominal_pct": 0.4,
+          "amplitude": {
+            "rmse_MPa": 72.5,
+            "bias_MPa": 72.42,
+            "mae_MPa": 72.42,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 2.38,
+            "bias_MPa": -2.26,
+            "mae_MPa": 2.26,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            5.3,
+            1.8
+          ],
+          "model_sigma_m_first_last": [
+            4.4,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "401-500",
+          "eps_a_nominal_pct": 0.5,
+          "amplitude": {
+            "rmse_MPa": 86.4,
+            "bias_MPa": 86.36,
+            "mae_MPa": 86.36,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 0.49,
+            "bias_MPa": -0.05,
+            "mae_MPa": 0.37,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            1.4,
+            -0.4
+          ],
+          "model_sigma_m_first_last": [
+            3.5,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "501-600",
+          "eps_a_nominal_pct": 0.6,
+          "amplitude": {
+            "rmse_MPa": 94.18,
+            "bias_MPa": 94.17,
+            "mae_MPa": 94.17,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 1.86,
+            "bias_MPa": 1.8,
+            "mae_MPa": 1.8,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -1.5,
+            -1.8
+          ],
+          "model_sigma_m_first_last": [
+            2.7,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "601-700",
+          "eps_a_nominal_pct": 0.7,
+          "amplitude": {
+            "rmse_MPa": 95.63,
+            "bias_MPa": 95.61,
+            "mae_MPa": 95.61,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 2.63,
+            "bias_MPa": 2.59,
+            "mae_MPa": 2.59,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -2.0,
+            -1.6
+          ],
+          "model_sigma_m_first_last": [
+            2.4,
+            0.1
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "701-800",
+          "eps_a_nominal_pct": 0.8,
+          "amplitude": {
+            "rmse_MPa": 90.92,
+            "bias_MPa": 90.86,
+            "mae_MPa": 90.86,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.12,
+            "bias_MPa": 3.09,
+            "mae_MPa": 3.09,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -2.5,
+            -3.5
+          ],
+          "model_sigma_m_first_last": [
+            2.4,
+            0.0
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "801-900",
+          "eps_a_nominal_pct": 0.9,
+          "amplitude": {
+            "rmse_MPa": 81.26,
+            "bias_MPa": 81.14,
+            "mae_MPa": 81.14,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.09,
+            "bias_MPa": 4.06,
+            "mae_MPa": 4.06,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.6,
+            -3.2
+          ],
+          "model_sigma_m_first_last": [
+            2.2,
+            0.3
+          ]
+        },
+        {
+          "block": 1,
+          "cycles": "901-1000",
+          "eps_a_nominal_pct": 1.0,
+          "amplitude": {
+            "rmse_MPa": 68.78,
+            "bias_MPa": 68.62,
+            "mae_MPa": 68.62,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.12,
+            "bias_MPa": 4.1,
+            "mae_MPa": 4.1,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.7,
+            -4.1
+          ],
+          "model_sigma_m_first_last": [
+            1.8,
+            0.0
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1001-1100",
+          "eps_a_nominal_pct": 0.1,
+          "amplitude": {
+            "rmse_MPa": 16.58,
+            "bias_MPa": 16.58,
+            "mae_MPa": 16.58,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 6.38,
+            "bias_MPa": -5.32,
+            "mae_MPa": 5.57,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -213.1,
+            -175.9
+          ],
+          "model_sigma_m_first_last": [
+            -233.1,
+            -184.8
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1101-1200",
+          "eps_a_nominal_pct": 0.2,
+          "amplitude": {
+            "rmse_MPa": 31.81,
+            "bias_MPa": 31.8,
+            "mae_MPa": 31.8,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 61.07,
+            "bias_MPa": 60.92,
+            "mae_MPa": 60.92,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -111.6,
+            -73.5
+          ],
+          "model_sigma_m_first_last": [
+            -84.6,
+            -12.9
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1201-1300",
+          "eps_a_nominal_pct": 0.3,
+          "amplitude": {
+            "rmse_MPa": 23.32,
+            "bias_MPa": 23.06,
+            "mae_MPa": 23.06,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 21.3,
+            "bias_MPa": 20.93,
+            "mae_MPa": 20.93,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -51.2,
+            -22.1
+          ],
+          "model_sigma_m_first_last": [
+            -9.4,
+            -4.1
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1301-1400",
+          "eps_a_nominal_pct": 0.4,
+          "amplitude": {
+            "rmse_MPa": 39.22,
+            "bias_MPa": 38.83,
+            "mae_MPa": 38.83,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 7.92,
+            "bias_MPa": 7.62,
+            "mae_MPa": 7.62,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -18.4,
+            -6.8
+          ],
+          "model_sigma_m_first_last": [
+            1.1,
+            -1.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1401-1500",
+          "eps_a_nominal_pct": 0.5,
+          "amplitude": {
+            "rmse_MPa": 57.84,
+            "bias_MPa": 57.72,
+            "mae_MPa": 57.72,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.08,
+            "bias_MPa": 3.98,
+            "mae_MPa": 3.98,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -6.9,
+            -3.4
+          ],
+          "model_sigma_m_first_last": [
+            2.1,
+            -0.8
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1501-1600",
+          "eps_a_nominal_pct": 0.6,
+          "amplitude": {
+            "rmse_MPa": 71.11,
+            "bias_MPa": 71.09,
+            "mae_MPa": 71.09,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.33,
+            "bias_MPa": 3.28,
+            "mae_MPa": 3.28,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -4.4,
+            -4.2
+          ],
+          "model_sigma_m_first_last": [
+            2.3,
+            -0.6
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1601-1700",
+          "eps_a_nominal_pct": 0.7,
+          "amplitude": {
+            "rmse_MPa": 76.04,
+            "bias_MPa": 76.04,
+            "mae_MPa": 76.04,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.19,
+            "bias_MPa": 3.14,
+            "mae_MPa": 3.14,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.7,
+            -2.1
+          ],
+          "model_sigma_m_first_last": [
+            1.9,
+            -0.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1701-1800",
+          "eps_a_nominal_pct": 0.8,
+          "amplitude": {
+            "rmse_MPa": 74.59,
+            "bias_MPa": 74.54,
+            "mae_MPa": 74.54,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 3.1,
+            "bias_MPa": 3.07,
+            "mae_MPa": 3.07,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -2.8,
+            -3.1
+          ],
+          "model_sigma_m_first_last": [
+            2.0,
+            -0.4
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1801-1900",
+          "eps_a_nominal_pct": 0.9,
+          "amplitude": {
+            "rmse_MPa": 67.95,
+            "bias_MPa": 67.85,
+            "mae_MPa": 67.85,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.05,
+            "bias_MPa": 4.0,
+            "mae_MPa": 4.0,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -3.5,
+            -4.4
+          ],
+          "model_sigma_m_first_last": [
+            1.8,
+            0.0
+          ]
+        },
+        {
+          "block": 2,
+          "cycles": "1901-2000",
+          "eps_a_nominal_pct": 1.0,
+          "amplitude": {
+            "rmse_MPa": 58.02,
+            "bias_MPa": 57.88,
+            "mae_MPa": 57.88,
+            "n_cycles": 100
+          },
+          "mean_stress": {
+            "rmse_MPa": 4.5,
+            "bias_MPa": 4.47,
+            "mae_MPa": 4.47,
+            "n_cycles": 100
+          },
+          "exp_sigma_m_first_last": [
+            -4.5,
+            -4.8
+          ],
+          "model_sigma_m_first_last": [
+            1.9,
+            -0.1
+          ]
+        }
+      ],
+      "spot_cycles": {
+        "1": {
+          "model_sa": 194.9,
+          "model_sm": 0.1,
+          "exp_sa": 179.7,
+          "exp_sm": 4.7,
+          "model_sa_loopmaxmin_rev3": 194.9,
+          "model_sm_loopmaxmin_rev3": 0.1
+        },
+        "2": {
+          "model_sa": 194.9,
+          "model_sm": 0.0,
+          "exp_sa": 179.8,
+          "exp_sm": 6.7,
+          "model_sa_loopmaxmin_rev3": 194.9,
+          "model_sm_loopmaxmin_rev3": 0.0
+        },
+        "100": {
+          "model_sa": 195.0,
+          "model_sm": 0.0,
+          "exp_sa": 175.5,
+          "exp_sm": 15.6,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": 0.0
+        },
+        "101": {
+          "model_sa": 285.3,
+          "model_sm": 7.0,
+          "exp_sa": 263.1,
+          "exp_sm": 33.5,
+          "model_sa_loopmaxmin_rev3": 285.3,
+          "model_sm_loopmaxmin_rev3": 7.0
+        },
+        "999": {
+          "model_sa": 511.2,
+          "model_sm": -0.2,
+          "exp_sa": 448.0,
+          "exp_sm": -3.9,
+          "model_sa_loopmaxmin_rev3": 511.2,
+          "model_sm_loopmaxmin_rev3": -0.2
+        },
+        "1000": {
+          "model_sa": 511.3,
+          "model_sm": 0.0,
+          "exp_sa": 448.0,
+          "exp_sm": -4.1,
+          "model_sa_loopmaxmin_rev3": 511.3,
+          "model_sm_loopmaxmin_rev3": 0.0
+        },
+        "1001": {
+          "model_sa": 195.3,
+          "model_sm": -233.1,
+          "exp_sa": 177.6,
+          "exp_sm": -213.1,
+          "model_sa_loopmaxmin_rev3": 335.8,
+          "model_sm_loopmaxmin_rev3": -92.6
+        },
+        "1002": {
+          "model_sa": 195.0,
+          "model_sm": -208.2,
+          "exp_sa": 177.7,
+          "exp_sm": -204.1,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": -208.2
+        },
+        "1003": {
+          "model_sa": 195.0,
+          "model_sm": -200.5,
+          "exp_sa": 177.7,
+          "exp_sm": -199.9,
+          "model_sa_loopmaxmin_rev3": 195.0,
+          "model_sm_loopmaxmin_rev3": -200.5
+        },
+        "1150": {
+          "model_sa": 336.0,
+          "model_sm": -14.0,
+          "exp_sa": 304.2,
+          "exp_sm": -75.9,
+          "model_sa_loopmaxmin_rev3": 336.0,
+          "model_sm_loopmaxmin_rev3": -14.0
+        },
+        "1350": {
+          "model_sa": 422.3,
+          "model_sm": -1.6,
+          "exp_sa": 383.1,
+          "exp_sm": -8.0,
+          "model_sa_loopmaxmin_rev3": 422.3,
+          "model_sm_loopmaxmin_rev3": -1.6
+        },
+        "1400": {
+          "model_sa": 421.8,
+          "model_sm": -1.4,
+          "exp_sa": 375.8,
+          "exp_sm": -6.8,
+          "model_sa_loopmaxmin_rev3": 421.8,
+          "model_sm_loopmaxmin_rev3": -1.4
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 428.8
+}

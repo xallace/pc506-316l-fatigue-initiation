@@ -3,3 +3,7 @@ __pycache__/
 *$py.class
 .DS_Store
 Thumbs.db
+# OPARA-830 raw zips and the full cycle summary stay outside the repository (see README, Data)
+*.zip
+opara830_cycle_summary.csv
+opara830_cycle_summary.csv.gz

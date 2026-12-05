@@ -1,46 +1,177 @@
-# PC-506 Partial Progress (Revision-3): Zero-Refitting 3D FCC Crystal Plasticity Audit for Variable-Amplitude Loading in AISI 316L
+# PC-506 Partial Progress (Revision-4): Zero-Refitting 3D FCC Crystal Plasticity Audit for Variable-Amplitude Loading in AISI 316L
 
-**Status:** Partial progress (Revision-3 reconciles exact no-jump crossing benchmarks, joint refinement `sub64_tol010`, both fully reversed `±360 MPa` and tensile-only `+360 MPa` overload waveforms, direct reversal-aligned comparisons against the deposited **OPARA-830** dataset, and an exact no-extrapolation audit of ASM Table 6.5. All retracted v2 stress-controlled Miner-band claims and all quantitative specimen-level $50\,\mu\text{m}$ initiation claims remain withdrawn).
+**Status:** Partial progress. Revision-4 answers the four `revision-4` points: one full-cohort survival quantile for the 304 comparison with auditable source rows (Section 4), recorded overload histories with a true tensile-only excursion (Section 2.1), an OPARA-830 comparison at corresponding strain reversals with its preprocessing (Section 3), and medians reconciled with the archived output plus paired grain-level effects across settings (Section 2.2–2.4). The retracted v2 Miner-band claims and all quantitative specimen-level 50 µm initiation claims remain withdrawn. Every table and number in Sections 2–4 is generated from the committed JSON files by `src/pc506_revision4_build_docs.py`.
 
 ## 1. Scope of Retained Results
-1. **Stress-controlled 3D FCC SVE ($G=120$ grains, `seed=2026`):** Retained strictly as a **grain-level stored-energy threshold-crossing** model ($N_{g,\text{th}}$). Earlier v2 claims of reproducing 316L Hi–Lo ($D=0.72$) and Lo–Hi ($D=1.18$) Miner bands were discretization artifacts and are **retracted**. Because exact no-jump stepping through $N_{50}$ at `250 MPa` (`6,387` cycles) reveals a `+16.5%` residual shift even at `jump_tol = 0.010` (`7,444` cycles), all jumped 250 MPa grain statistics are reported as **setting-dependent with their observed spread**. Across exact no-jump and jointly refined (`sub64_tol010`) checks, Hi–Lo/Lo–Hi Miner sums and both overload ratios remain tightly clustered near unity (`1.008–1.026`).
-2. **Total-strain-controlled 3D FCC SVE (`src/pc506_316l_v3_blind_validation.py`, $G=64$ grains):** Retained strictly for **blind macroscopic cyclic stress and mean-stress relaxation** evaluated directly against the deposited **OPARA-830** raw reversal histories (`10.25532/OPARA-830`, 120,985 cycles; Szlosarek et al., *Phil. Mag.* 106(7), 2025/2026, DOI `10.1080/14786435.2025.2533966`) and an **exact no-extrapolation boundary check** on annealed 304 SS (ASM Ch. 6 Table 6.5, p. 150, DOI `10.31399/asm.tb.fdsm.t69870123`, with CA baseline attribution strictly restricted to Tests 1–5).
-3. **Explicit withdrawal of specimen-level $50\,\mu\text{m}$ initiation claims:** All life distributions are labeled strictly as **simulated grain-level energy-threshold crossing cycles ($N_{g,\text{th}}$)**; no quantitative specimen-level $50\,\mu\text{m}$ crack-initiation claim is made.
+1. **Stress-controlled 3D FCC SVE (`src/pc506_316l_model.py`, G = 120 grains, `seed=2026`):** a grain-level stored-energy threshold-crossing model; results are simulated crossing cycles N_g,th, reported per discretization setting.
+2. **Total-strain-controlled 3D FCC SVE (`src/pc506_316l_v3_blind_validation.py`, G = 64 grains):** blind cyclic stress and mean-stress relaxation against the OPARA-830 reversal histories (DOI `10.25532/OPARA-830`) and a two-step check on annealed 304 SS (ASM Ch. 6, Table 6.5; G = 48 grains).
+3. **No specimen-level 50 µm initiation claim:** all life distributions are simulated grain-level energy-threshold crossing cycles N_g,th.
 
-## 2. Exact No-Jump Crossing Benchmarks, Joint Refinement & Overload Waveforms (Points 1–2)
-We benchmarked **exact cycle-by-cycle stepping (zero cycle jumping, `n_sub=32`)** all the way through the median crossing ($N_{50,\text{th}}$) for every retained stress-controlled schedule, alongside a **jointly refined** jump run (`sub64_tol010`: `n_sub=64, jump_tol=0.010`, `src/pc506_revision3_exact_and_ol.py`, `results/rev3_exact_and_joint_refinement.json`).
+## 2. Stress-Controlled SVE: Overload Histories, Medians and Paired Effects (Points 2 and 4)
 
-We also corrected the overload waveform label everywhere (`results/loading_schedules_rev3.json`): the original Cycle-1 run is a **Fully-Reversed `±360 MPa` Overload Cycle** (`0 → +360 → 0 → −360 → 0 MPa`, $R = -1$, tension-first, followed by `±250 MPa` from Cycle 2 onward), and we added a genuine **Tensile-Only `+360 MPa` Excursion** (`0 → +360 → 0 MPa`, $R = 0$, zero compressive stress, followed by `±250 MPa` from Cycle 2 onward).
+### 2.1 Applied overload histories
+Revision-3 labelled `run_single_cycle(360.0, 0.0)` as a tensile-only excursion 0 → +360 → 0. That call applies σ = 180 + 180 sin(2πt), i.e. 180 → 360 → 180 → 0 → 180 MPa: an R = 0 sine that starts and ends at the mean. It is kept only as a labelled reference ("Rev-3 run"). Revision-4 adds a true tensile-only excursion σ = 180 (1 − cos 2πt), 0 → +360 → 0 MPa, R = 0, no compressive sample, on the same midpoint grid (t = (k + 0.5)/n s, dt = 1/n s, period 1 s, γ̇0 in 1/s). The fully reversed overload is σ = 360 sin(2πt), tension first, sinusoidal (Revision-3 called it triangular). Cycle 2 onward is σ = 250 sin(2πt) in every schedule. Every applied substep stress of cycles 1 and 2 (n = 32 and 64) is recorded from the solver call itself in `results/overload_waveforms_rev4.csv`; labels and code calls are in `results/loading_schedules_rev4.json`.
 
-| Schedule | Exact No-Jump (`sub=32`) $N_{10}$ / $N_{50}$ | Jumped (`sub=32, tol=0.01`) $N_{50}$ | Joint Refined (`sub=64, tol=0.01`) $N_{50}$ | Key Ratio / Miner $D$ |
-| :--- | :--- | :--- | :--- | :--- |
-| CA 290 MPa | `315` / **`970`** | `1,006` (+3.7%) | `1,110` | — |
-| CA 250 MPa | `874` / **`6,387`** | `7,444` (+16.5%) | `7,496` | — |
-| Hi–Lo (`290×302 → 250`) | `338` / **`4,867`** (9 crossed B1) | `5,088` (+4.5%) | `5,392` | $D_{\text{unc}} = 1.019$ (`sub64_tol010`) |
-| Lo–Hi (`250×6729 → 290`) | `874` / **`6,387`** (62 crossed B1) | `6,839` | `6,866` | $D_{\text{unc}} = 1.011$ (`sub64_tol010`) |
-| Fully-Reversed `±360 MPa` OL | `873` / **`6,542`** | `7,664` | `7,692` | Exact $N_{50}$ ratio = **`1.024`** (`sub64`: `1.026`) |
-| Tensile-Only `+360 MPa` OL | `878` / **`6,520`** | `7,524` | `7,558` | Exact $N_{50}$ ratio = **`1.021`** (`sub64`: `1.008`) |
+| Schedule | cycle 1, t in s (period 1 s) | n_sub | first / last sample [MPa] | min / max sample [MPa] | t of max sample [s] | samples < 0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| FR OL: ±360 (cycle 1) → ±250 | σ = 360 sin(2πt) | 32 | 35.29 / -35.29 | -358.27 / 358.27 | 0.2344 | 16 |
+| TO OL: 0→+360→0 (cycle 1) → ±250 | σ = 180 (1 − cos 2πt) | 32 | 0.87 / 0.87 | 0.87 / 359.13 | 0.4844 | 0 |
+| Rev-3 run: 180±180 (cycle 1) → ±250 | σ = 180 + 180 sin(2πt) | 32 | 197.64 / 162.36 | 0.87 / 359.13 | 0.2344 | 0 |
+| FR OL: ±360 (cycle 1) → ±250 | σ = 360 sin(2πt) | 64 | 17.66 / -17.66 | -359.57 / 359.57 | 0.2422 | 32 |
+| TO OL: 0→+360→0 (cycle 1) → ±250 | σ = 180 (1 − cos 2πt) | 64 | 0.22 / 0.22 | 0.22 / 359.78 | 0.4922 | 0 |
+| Rev-3 run: 180±180 (cycle 1) → ±250 | σ = 180 + 180 sin(2πt) | 64 | 188.83 / 171.17 | 0.22 / 359.78 | 0.2422 | 0 |
 
-### Setting- and Platform-Dependent Spread (250 MPa Schedules)
-Across `exact (sub=32)` through `sub32_tol060`, `CA 250` $N_{50,\text{th}}$ spans **`6,387–10,779` cycles**, and an independent Windows re-run (`results/platform_check_win/`, Python 3.12.10, NumPy 2.5.3) reproduces exact-stepping, CA 290, and Random Blocks identically while shifting 250 MPa-dependent jumped values slightly (at `sub32_tol010`: Lo–Hi $D_{\text{unc}}$ `1.044 → 1.010`, Hi–Lo `1.013 → 1.009`, Fully-Reversed OL ratio `1.030 → 1.024`; up to 11% at `sub32_tol060`). Accordingly, all jumped 250 MPa grain-level statistics are explicitly reported as setting-dependent with their observed spread.
+### 2.2 Full-cohort medians by setting
+Scripts: `src/pc506_revision4_overload_and_paired.py` → `results/rev4_overload_and_paired.json`, `results/per_grain_events_rev4.csv` (every grain, run and setting; censored rows marked).
 
-## 3. Miner Comparison Cohorts, Realized First-Block Fractions, and Censoring Bounds
-Full per-grain event and right-censoring records (`results/per_grain_events_rev2.csv`, 840 rows at `sub32_tol010`, no $3\times 10^6$ denominator substitution):
-- **CA runs (crossed / censored, KM $N_{10}, N_{50}, N_{90}$):** CA 290 (`115/5`: `315`, `1,006`, `61,434`), CA 250 (`90/30`: `1,278`, `7,444`, `> 3×10⁶`), CA 225 (`67/53`: `4,093`, `2,132,099`, `> 3×10⁶`).
-- **Hi–Lo (`290×302 → 250`):** 9 crossed in B1; **111 at risk entering B2** (102 crossed in B2, 9 right-censored in B2; 81 uncensored in both CA1 & CA2). Realized $f_1 = n_1/N_{g,\text{CA1}}$ median = `0.295` (IQR `0.045–0.531`) across finite-CA1 at-risk grains (`0.410` in uncensored cohort). $D_{\text{unc}} = 1.013$ (IQR `0.908–1.046`); exact median bounds over all 102 B2 crossings `[0.994, 0.994]` and over all 111 at-risk grains `[0.972, 1.001]`.
-- **Lo–Hi (`250×6729 → 290`):** 59 crossed in B1; **61 at risk entering B2** (56 crossed in B2, 5 right-censored in B2; 31 uncensored in both CA1 & CA2). Realized $f_1$ median = `0.362` (IQR `0.141–0.721`). $D_{\text{unc}} = 1.044$ (IQR `1.017–1.071`); exact median bounds over all 56 B2 crossings `[1.063, 1.063]` and over all 61 at-risk grains `[1.057, 1.075]`.
-- **Random Blocks (`seed=777`, horizon 77,967):** 104 crossed / 16 censored; KM $N_{10}=1{,}276$, $N_{50}=2{,}683$, $N_{90}>77{,}967$.
+| Schedule (KM N50, crossed/120 at the horizon) | exact, `n_sub=32`, horizon 20,000 | `sub32_tol010`, horizon 3×10⁶ | `sub64_tol010`, horizon 3×10⁶ |
+| --- | --- | --- | --- |
+| CA ±290 MPa | 970 (96/120) | 1,006.4 (115/120) | 1,110.3 (115/120) |
+| CA ±250 MPa | 6,387 (77/120) | 7,476.4 (91/120) | 7,515.9 (89/120) |
+| Hi–Lo `290×302 → 250` | 4,867 (82/120) | 5,218.1 (111/120) | 5,404.6 (111/120) |
+| Lo–Hi `250×6729 → 290` | 6,387 (94/120) | 6,832.8 (115/120) | 6,842.9 (115/120) |
+| FR OL: ±360 (cycle 1) → ±250 | 6,542 (77/120) | 7,657.5 (96/120) | 7,682.3 (96/120) |
+| TO OL: 0→+360→0 (cycle 1) → ±250 | 6,520 (77/120) | 7,744.2 (94/120) | 7,688.9 (94/120) |
+| Rev-3 run: 180±180 (cycle 1) → ±250 | 6,520 (77/120) | 7,702.8 (94/120) | 7,722.6 (94/120) |
+| N50 ratio FR OL / CA 250 | 1.024 | 1.024 | 1.022 |
+| N50 ratio TO OL / CA 250 | 1.021 | 1.036 | 1.023 |
+| N50 ratio Rev-3 run / CA 250 | 1.021 | 1.030 | 1.027 |
 
-## 4. Cycle-Resolved v3 Stresses, Direct OPARA-830 Overlay & ASM 304 Exact Extrapolation Audit (Points 3–4)
-- **Cycle-resolved stress export & transition-path reconciliation:** All 4,000 simulated cycles (`Cycles 1–2000` for both `compression_transition` and `tension_transition`) are released in `results/v3_cycle_resolved_stresses.csv`. Transition paths in `results/calibration_record_rev3.json` are reconciled verbatim with `src/pc506_316l_v3_blind_validation.py` (lines 466–513): in `mode="comp"`, Cycle 1001 ramps directly from `prev_rev = -1.0%` UP to `+0.1%` (8 substeps) and DOWN to `-0.1%` (8 substeps); `mode="tens"` is the exact mirror (`+1.0% → -0.1% → +0.1%`). Because Cycle 1001's `s_hist` includes the unload ramp from `±1.0%`, Cycle 1002 is the model's first closed `±0.1%` loop (`sm = ±208.2 MPa`), whereas OPARA-830's reversal pairing (`N` and `N+0.5`) places the first closed `±0.1%` loop at Cycle 1001 (`sm = +209.2 / −213.1 MPa`).
-- **Direct reversal-aligned errors against deposited OPARA-830 (`10.25532/OPARA-830`, `results/opara830_reversal_aligned_errors.json`):**
-  - **Block 1 (Cycles 1–1000):** `trans_comp` $\sigma_a$ RMSE = `78.2 MPa` (bias `+74.3`), $\sigma_m$ RMSE = `9.7 MPa`; `trans_tension` $\sigma_a$ RMSE = `74.8 MPa` (bias `+70.8`), $\sigma_m$ RMSE = `8.7 MPa`.
-  - **Block 2 (Cycles 1001–2000):** `trans_comp` $\sigma_a$ RMSE = `57.5 MPa` (bias `+53.3`), $\sigma_m$ RMSE = `20.6 MPa`; `trans_tension` $\sigma_a$ RMSE = `56.0 MPa` (bias `+51.7`), $\sigma_m$ RMSE = `21.2 MPa`.
-  - **Relaxation window (Cycles 1001–1400):** $\sigma_m$ RMSE = `31.9 MPa` (`trans_comp`) / `33.3 MPa` (`trans_tension`), reflecting accurate drop-peak capture (`+208.2` vs. `+209.2 MPa`; `−208.2` vs. `−213.1 MPa`) with faster-than-experimental relaxation on the `0.2%` step (`+14.0` vs. `+73.7 MPa` at Cycle 1150).
-- **ASM 304 SS source, exact no-extrapolation audit & Tests 1–5 scope (`results/asm304_extrapolation_audit.json`):**
-  - *Source & endpoint:* Manson & Halford, *Fatigue and Durability of Structural Materials* (ASM International, 2006), Ch. 6, **Table 6.5, p. 150** (DOI `10.31399/asm.tb.fdsm.t69870123`), annealed AISI 304 SS, RT air; experimental endpoint = **macroscopic specimen failure life $n_2$**, distinct from simulated grain-level threshold crossing $N_{g,\text{th}}$.
-  - *Extrapolation check:* Across all 9 two-step tests, 60-cycle Block-2 linear extrapolation deviated from exact no-extrapolation stepping to median crossing by **`+0.81%` to `+7.75%`** (e.g., Test 1: `2,492` vs. `2,421`; Test 5: `1,515` vs. `1,406`; Test 9: `211` vs. `204`). On the virgin **CA `0.84%` baseline**, 80-cycle extrapolation overestimated exact no-extrapolation crossing life by **`+40.1%`** (`3,003` vs. exact **`2,143`** cycles, vs. $N_{2,\text{exp}} = 15{,}000$, i.e., `0.143×` / 7.0× CA baseline error).
-  - *Restricted attribution:* Because ASM Ch. 6 tabulates $N_{2,\text{exp}} = 15{,}000$ only at $\Delta\varepsilon_2 = 0.84\%$ (Tests 1–5) and supplies no CA reference lives for $\Delta\varepsilon_2 = 0.87\%\text{–}1.40\%$ (Tests 6–9), quantitative CA-baseline attribution is **strictly limited to Tests 1–5** (exact normalized remaining-life ratios `1.01×–1.93×`), while Tests 6–9 are reported raw without baseline decomposition.
+### 2.3 Reconciliation with the archived Revision-3 output
+The two Revision-3 report cells were transcription errors: `sub64_tol010` Hi–Lo N50 is 5,447.2 and Lo–Hi N50 is 6,840 in the archived `results/rev3_exact_and_joint_refinement.json` (report text: 5,392 and 6,866). All Revision-4 tables are generated from the JSON files by `src/pc506_revision4_build_docs.py`. Re-running every archived quantity on this machine reproduces 6 of 6 exact no-jump values identically; the jumped values that depend on the 250 MPa block differ from the archived run (different machine) by up to +2.38% (sub32_tol010 Rev-3 'TensileOnly' (= R0 mean-phase) N50), consistent with the platform dependence of the cycle jump disclosed in Revision-2. The Revision-4 tables use the re-run values of this machine throughout; the archived values are listed for reconciliation only.
+
+| Quantity | Rev-3 report text | archived Rev-3 JSON | Rev-4 re-run (this machine) | re-run vs. archived |
+| --- | --- | --- | --- | --- |
+| exact CA_290 N50 | 970 | 970 | 970 | 0 (identical) |
+| exact CA_250 N50 | 6,387 | 6,387 | 6,387 | 0 (identical) |
+| exact HiLo N50 | 4,867 | 4,867 | 4,867 | 0 (identical) |
+| exact LoHi N50 | 6,387 | 6,387 | 6,387 | 0 (identical) |
+| exact FR OL N50 | 6,542 | 6,542 | 6,542 | 0 (identical) |
+| exact Rev-3 'TensileOnly' (= R0 mean-phase) N50 | 6,520 | 6,520 | 6,520 | 0 (identical) |
+| sub64_tol010 CA_290 N50 | 1,110 | 1,110.3 | 1,110.3 | +0.000% |
+| sub64_tol010 CA_250 N50 | 7,496 | 7,496.2 | 7,515.9 | +0.263% |
+| sub64_tol010 HiLo N50 | 5,392 **(transcription error)** | 5,447.2 | 5,404.6 | -0.781% |
+| sub64_tol010 LoHi N50 | 6,866 **(transcription error)** | 6,840 | 6,842.9 | +0.042% |
+| sub64_tol010 HiLo D_unc median | 1.019 | 1.019 | 1.004 | -1.521% |
+| sub64_tol010 LoHi D_unc median | 1.011 | 1.011 | 1.001 | -0.973% |
+| sub64_tol010 FR OL N50 | 7,692 | 7,692.5 | 7,682.3 | -0.134% |
+| sub64_tol010 Rev-3 'TensileOnly' (= R0 mean-phase) N50 | 7,558 | 7,558.4 | 7,722.6 | +2.173% |
+| sub32_tol010 CA_250 N50 | 7,444 | 7,443.6 | 7,476.4 | +0.440% |
+| sub32_tol010 Rev-3 'TensileOnly' (= R0 mean-phase) N50 | 7,524 | 7,523.9 | 7,702.8 | +2.377% |
+
+### 2.4 Miner sums and paired grain-level effects
+| Setting | Sequence | survived B1, crossed B2 | uncensored in both CA runs | D median [IQR], uncensored | median bounds over all B2 crossings |
+| --- | --- | --- | --- | --- | --- |
+| exact (`n_sub=32`, no jump) | Hi–Lo | 73 | 68 | 1.026 [1.005–1.044] | [1.024, 1.024] |
+| exact (`n_sub=32`, no jump) | Lo–Hi | 32 | 15 | 1.028 [1.004–1.059] | [1.037, 1.155] |
+| `sub32_tol010` | Hi–Lo | 102 | 82 | 1.009 [0.915–1.048] | [0.994, 0.994] |
+| `sub32_tol010` | Lo–Hi | 57 | 33 | 1.010 [0.993–1.054] | [1.044, 1.044] |
+| `sub64_tol010` | Hi–Lo | 102 | 80 | 1.004 [0.938–1.037] | [0.984, 0.984] |
+| `sub64_tol010` | Lo–Hi | 59 | 33 | 1.001 [0.980–1.040] | [1.047, 1.047] |
+
+Paired effects: every schedule was re-run in the three settings with identical code paths; exact runs are right-censored at 20,000 cycles, jumped runs at 3×10⁶. Per-grain Miner sums and overload ratios are compared on the grains for which the effect is defined and uncensored in all three settings (matched cohort):
+
+- Hi–Lo Miner D (n = 68): medians 1.026 / 1.020 / 1.017 (exact / `sub32_tol010` / `sub64_tol010`), above unity in all three settings; the largest change of a single grain's value against exact stepping is 0.220.
+- Lo–Hi Miner D (n = 15): medians 1.028 / 1.009 / 0.998 (exact / `sub32_tol010` / `sub64_tol010`), on different sides of unity depending on the setting; the largest change of a single grain's value against exact stepping is 0.161.
+- FR OL N_OL/N_CA250 (n = 77): medians 1.016 / 1.024 / 1.028 (exact / `sub32_tol010` / `sub64_tol010`), above unity in all three settings; the largest change of a single grain's value against exact stepping is 0.346.
+- TO OL N_OL/N_CA250 (n = 77): medians 1.023 / 1.043 / 1.037 (exact / `sub32_tol010` / `sub64_tol010`), above unity in all three settings; the largest change of a single grain's value against exact stepping is 0.241.
+
+Hi–Lo Miner D, FR OL N_OL/N_CA250, TO OL N_OL/N_CA250 stay above unity in every setting, by 1.6% to 4.3%; Lo–Hi Miner D is not resolved by these discretizations. The medians of one effect differ between settings by up to 0.031, and single grains move far more. These small deviations from unity are therefore stated only together with their setting and censoring rule: they hold for grains that cross before 20,000 cycles in every exact run (early crossers, not the full cohort), they are grain-level energy crossings, and they are not specimen-level sequence or overload effects.
+
+| Per-grain effect | matched grains | exact median [IQR] | `sub32_tol010` median [IQR] | `sub64_tol010` median [IQR] | max |Δ| vs. exact (sub32 / sub64) | spread of medians | sign test p vs. 1 (exact / sub32 / sub64) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hi–Lo Miner D | 68 | 1.026 [1.005–1.044] | 1.020 [0.994–1.051] | 1.017 [0.984–1.042] | 0.220 / 0.219 | 0.009 | 2.7e-07 / 0.010 / 0.068 |
+| Lo–Hi Miner D | 15 | 1.028 [1.004–1.059] | 1.009 [0.996–1.016] | 0.998 [0.971–1.025] | 0.161 / 0.134 | 0.031 | 9.8e-04 / 0.302 / 1.000 |
+| FR OL N_OL/N_CA250 | 77 | 1.016 [1.008–1.041] | 1.024 [0.994–1.047] | 1.028 [0.998–1.050] | 0.346 / 0.116 | 0.012 | 3.4e-15 / 5.4e-04 / 2.2e-04 |
+| TO OL N_OL/N_CA250 | 77 | 1.023 [1.009–1.057] | 1.043 [1.017–1.081] | 1.037 [1.014–1.062] | 0.147 / 0.241 | 0.020 | 2.0e-21 / 1.7e-11 / 1.4e-08 |
+| Rev-3 R0 run N_OL/N_CA250 | 77 | 1.023 [1.009–1.057] | 1.037 [1.010–1.065] | 1.035 [1.014–1.064] | 0.320 / 0.249 | 0.014 | 2.0e-21 / 1.4e-08 / 1.4e-08 |
+
+## 3. v3 Model vs. OPARA-830 at Corresponding Strain Reversals (Point 3)
+Preprocessing: `src/opara830_cycle_summary.py` (unchanged copy of the script that produced the cycle summary) reads the `*_peaks.txt` files straight from the OPARA-830 zips; `src/pc506_revision4_opara830_reversals.py --zips <folder>` writes the reversal rows of cycles 1–2000 of both variable-amplitude tests to `data/opara830_va_reversals_c1-2000.csv` (values unchanged, CC BY-NC-SA 4.0). The raw zips (278.7 MB, SHA-256 in `results/opara830_reversal_errors_rev4.json`) are not committed. Dependencies: NumPy and Matplotlib only (pandas is needed only for the superseded Revision-3 script).
+
+Pairing: OPARA-830 cycle N = reversal N + reversal N + 0.5 (`trans_comp`: N tensile; `trans_tension`: N compressive). The model stress is taken at the substep whose strain target is the same turning point (substeps 8 and 16 of 16), in the same order, so cycle 1001 is compared at its ±0.1 % reversals and the unloading ramp from ±1.0 % no longer enters. σa and σm are formed from the two reversal stresses; bias = mean(model − experiment). Cycle-resolved values: `results/v3_reversal_stresses_rev4.csv`.
+
+| Test | Window | σa RMSE [MPa] | σa bias [MPa] | σm RMSE [MPa] | σm bias [MPa] | σm RMSE, Rev-3 loop max/min [MPa] |
+| --- | --- | --- | --- | --- | --- | --- |
+| `trans_comp` | Block 1 (1–1000) | 78.17 | +74.3 | 9.73 | -2.5 | 9.73 |
+| `trans_comp` | Block 2 (1001–2000) | 57.28 | +53.1 | 20.29 | -5.8 | 20.61 |
+| `trans_comp` | Relaxation 1001–1400 | 30.65 | +29.1 | 31.40 | -22.3 | 31.91 |
+| `trans_tension` | Block 1 (1–1000) | 74.76 | +70.8 | 8.69 | -2.9 | 8.69 |
+| `trans_tension` | Block 2 (1001–2000) | 55.77 | +51.5 | 20.90 | +10.6 | 21.24 |
+| `trans_tension` | Relaxation 1001–1400 | 29.02 | +27.6 | 32.73 | +21.0 | 33.27 |
+
+| Test | Cycle | OPARA-830 σa / σm [MPa] | model at reversals σa / σm [MPa] | Rev-3 loop max/min σa / σm [MPa] |
+| --- | --- | --- | --- | --- |
+| `trans_comp` | 1000 | 446.7 / -6.7 | 511.3 / +0.0 | 511.3 / +0.0 |
+| `trans_comp` | 1001 | 176.1 / +209.2 | 195.3 / +233.1 | 335.8 / +92.6 |
+| `trans_comp` | 1002 | 177.0 / +201.9 | 195.0 / +208.2 | 195.0 / +208.2 |
+| `trans_comp` | 1150 | 302.1 / +73.7 | 336.0 / +14.0 | 336.0 / +14.0 |
+| `trans_comp` | 1350 | 381.0 / +3.3 | 422.3 / +1.6 | 422.3 / +1.6 |
+| `trans_tension` | 1000 | 448.0 / -4.1 | 511.3 / +0.0 | 511.3 / +0.0 |
+| `trans_tension` | 1001 | 177.6 / -213.1 | 195.3 / -233.1 | 335.8 / -92.6 |
+| `trans_tension` | 1002 | 177.7 / -204.1 | 195.0 / -208.2 | 195.0 / -208.2 |
+| `trans_tension` | 1150 | 304.2 / -75.9 | 336.0 / -14.0 | 336.0 / -14.0 |
+| `trans_tension` | 1350 | 383.1 / -8.0 | 422.3 / -1.6 | 422.3 / -1.6 |
+
+## 4. ASM Table 6.5 (304 SS): One Full-Cohort Survival Quantile (Point 1)
+Script: `src/pc506_revision4_asm304.py` → `results/asm304_fullcohort_rev4.json`. n2 = level-2 cycles from the start of block 2 to the k-th crossing of all 48 grains.
+
+Revision-3 compared three different quantiles: the CA 0.84 % "exact" baseline was `np.nanmedian` of the grains crossed when 52 % had crossed (re-run here: 2,143 cycles, rank 13 of 48), the two-step "exact" values were the 24th crossing, and the extrapolated values were `np.median` of 48 (midpoint of ranks 24 and 25). Revision-4 uses one definition everywhere: the Kaplan–Meier 50th percentile of all G = 48 grains, t(24) = 24th ordered crossing (censoring only at the horizon), and also reports t(25) and the midpoint. "Exact" steps cycle by cycle until 25 grains have crossed, so both ranks are observed events. G_c stays frozen at 7,254.9 J/m² (same 4.25 % calibration as Revision-3; at 4.25 % exact t(24) = 95 vs. extrapolated 94.6).
+
+Corrected CA 0.84 % baseline: exact t(24) = **2,964** (t(25) = 3,049, midpoint 3,006.5), 80-cycle extrapolation t(24) = 2,964.5 (+0.02%); ratio to N2,exp = 15,000: 0.198. The 60-cycle block-2 extrapolation deviates from exact stepping by -3.70% to +6.79% on t(24) (-0.90% to +2.81% on the midpoint) across all 9 tests. Raw exact ratios n2,pred/n2,exp: 0.126–0.413. CA-baseline-normalized ratios (Tests 1–5 only, same quantile and method in numerator and denominator): 0.728–1.406. Tests 6–9 have no tabulated CA life at their Δε2 and are reported raw only.
+
+| Case | n1 (4.25 %) | Δε2 [%] | grains crossed in block 1 | exact t(24) = KM N50 | exact t(25) | exact midpoint | extrap. horizon | extrap. t(24) | extrap. midpoint | extrap. error t(24) / midpoint |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CA 4.25 % anchor (N = 100 exp.) | – | 4.25 | – | 95 | 96 | 95.5 | 40 | 94.6 | 95.5 | – |
+| CA 0.84 % baseline (N = 15,000 exp.) | – | 0.84 | – | 2,964 | 3,049 | 3,006.5 | 80 | 2,964.5 | 3,003.2 | +0.02% / -0.11% |
+| Test 1 | 10 | 0.84 | 0 | 2,420 | 2,439 | 2,429.5 | 60 | 2,465.4 | 2,497.8 | +1.88% / +2.81% |
+| Test 2 | 22 | 0.84 | 0 | 2,170 | 2,205 | 2,187.5 | 60 | 2,089.8 | 2,180 | -3.70% / -0.34% |
+| Test 3 | 25 | 0.84 | 0 | 2,076 | 2,140 | 2,108 | 60 | 2,024.1 | 2,097.7 | -2.50% / -0.49% |
+| Test 4 | 35 | 0.84 | 0 | 1,780 | 1,899 | 1,839.5 | 60 | 1,792.9 | 1,823 | +0.72% / -0.90% |
+| Test 5 | 46 | 0.84 | 2 | 1,408 | 1,595 | 1,501.5 | 60 | 1,503.6 | 1,517.3 | +6.79% / +1.05% |
+| Test 6 | 70 | 0.87 | 9 | 691 | 727 | 709 | 60 | 720.9 | 726.8 | +4.33% / +2.51% |
+| Test 7 | 10 | 0.99 | 0 | 1,726 | 1,861 | 1,793.5 | 60 | 1,740.1 | 1,789.9 | +0.82% / -0.20% |
+| Test 8 | 35 | 1.17 | 0 | 784 | 839 | 811.5 | 60 | 795.6 | 828.8 | +1.48% / +2.13% |
+| Test 9 | 70 | 1.40 | 9 | 204 | 220 | 212 | 60 | 203.2 | 211.3 | -0.39% / -0.33% |
+
+| Test | n2,exp (failure) | N2,CA,exp | raw n2,pred/n2,exp exact t(24) | raw exact midpoint | normalized exact t(24) (Tests 1–5) | normalized exact midpoint | normalized extrap. t(24) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test 1 | 9,461 | 15,000 | 0.256 | 0.257 | 1.294 | 1.281 | 1.319 |
+| Test 2 | 7,812 | 15,000 | 0.278 | 0.280 | 1.406 | 1.397 | 1.354 |
+| Test 3 | 14,440 | 15,000 | 0.144 | 0.146 | 0.728 | 0.728 | 0.709 |
+| Test 4 | 9,645 | 15,000 | 0.185 | 0.191 | 0.934 | 0.952 | 0.941 |
+| Test 5 | 7,120 | 15,000 | 0.198 | 0.211 | 1.001 | 1.052 | 1.069 |
+| Test 6 | 5,481 | not tabulated | 0.126 | 0.129 | – (no CA reference) | – | – |
+| Test 7 | 5,438 | not tabulated | 0.317 | 0.330 | – (no CA reference) | – | – |
+| Test 8 | 1,899 | not tabulated | 0.413 | 0.427 | – (no CA reference) | – | – |
+| Test 9 | 576 | not tabulated | 0.354 | 0.368 | – (no CA reference) | – | – |
+
+Consequence for Revision-3: its CA 0.84 % "exact" value 2,143 (reproduced exactly on this machine) was not a median of the cohort, so the reported "+40.1 %" error of the 80-cycle extrapolation and the normalized ratios built on it are withdrawn; on one definition the CA extrapolation error is +0.02%. Re-running the Revision-3 two-step definitions on this machine (Python 3.12.10, NumPy 2.5.3, Windows) reproduces 2 of 9 exact values identically; the largest difference from the archived Revision-3 run (different machine) is +14 cycles (+0.65%). The cause of this machine dependence was not isolated; all Revision-4 numbers come from one machine and record its environment in the JSON.
+
+| Quantity (Revision-3 definition) | archived Rev-3 JSON | Rev-4 re-run, same definition | Rev-4 value, KM t(24) |
+| --- | --- | --- | --- |
+| CA 0.84 % "exact" (Rev-3: nanmedian of crossed subset) | 2,143 | 2,143 | 2,964 |
+| CA 0.84 % extrap80 (np.median = midpoint) | 3,002.8 | 3,003.2 | 2,964.5 |
+| Test 1 exact (24th crossing) | 2,421 | 2,420 | 2,420 |
+| Test 1 extrap60 (np.median = midpoint) | 2,492.2 | 2,497.8 | 2,465.4 |
+| Test 2 exact (24th crossing) | 2,156 | 2,170 | 2,170 |
+| Test 2 extrap60 (np.median = midpoint) | 2,173.5 | 2,180 | 2,089.8 |
+| Test 3 exact (24th crossing) | 2,086 | 2,076 | 2,076 |
+| Test 3 extrap60 (np.median = midpoint) | 2,103.5 | 2,097.7 | 2,024.1 |
+| Test 4 exact (24th crossing) | 1,778 | 1,780 | 1,780 |
+| Test 4 extrap60 (np.median = midpoint) | 1,823.4 | 1,823 | 1,792.9 |
+| Test 5 exact (24th crossing) | 1,406 | 1,408 | 1,408 |
+| Test 5 extrap60 (np.median = midpoint) | 1,515 | 1,517.3 | 1,503.6 |
+| Test 6 exact (24th crossing) | 689 | 691 | 691 |
+| Test 6 extrap60 (np.median = midpoint) | 726 | 726.8 | 720.9 |
+| Test 7 exact (24th crossing) | 1,727 | 1,726 | 1,726 |
+| Test 7 extrap60 (np.median = midpoint) | 1,790.1 | 1,789.9 | 1,740.1 |
+| Test 8 exact (24th crossing) | 784 | 784 | 784 |
+| Test 8 extrap60 (np.median = midpoint) | 829.6 | 828.8 | 795.6 |
+| Test 9 exact (24th crossing) | 204 | 204 | 204 |
+| Test 9 extrap60 (np.median = midpoint) | 211.1 | 211.3 | 203.2 |
+
+Source rows: `results/asm_table65_source_rows.csv` (9 rows: test, n1, Δε1, Δε2, n2,exp, N1,CA,exp, N2,CA,exp, citation, endpoint). Citation: Manson & Halford, *Fatigue and Durability of Structural Materials* (ASM International, 2006), Ch. 6, Table 6.5, p. 150, DOI `10.31399/asm.tb.fdsm.t69870123`. Endpoint: specimen failure life under total-strain control, not the simulated grain-level crossing. The rows are the values used by the code since commit `9aca944`; they were not re-read against the printed table in this revision (column `source_check`).
 
 ## 5. Model Specification
 
@@ -122,16 +253,16 @@ where $p_{\text{irr}}(\phi_{\text{PSB}}^\alpha) = p_{\text{irr,min}} + (p_{\text
 
 ```bash
 pip install -r requirements.txt
-python src/pc506_316l_model.py               # v2 stress-controlled model -> results/pc506_316l_v2_results.json, figures/pc506_316l_v2_sensitivity.png
-python src/pc506_revision1_verification.py   # Revision-1 audit -> results/convergence_study.json, results/per_grain_events.csv, results/loading_schedules.json
-python src/pc506_316l_v3_blind_validation.py # v3 strain-controlled model -> results/pc506_v3_blind_validation.json, figures/pc506_v3_blind_validation.png
-python src/pc506_revision2_convergence_and_cohorts.py  # Revision-2 Part A -> results/factored_convergence_and_cohorts.json, results/per_grain_events_rev2.csv, results/calibration_record_rev2.json
-python src/pc506_revision2_v3_audit.py
-python src/pc506_revision3_exact_and_ol.py
-python src/pc506_revision3_v3_and_304.py       # Revision-2 Part B -> results/v3_full_block_stresses.csv, results/v3_full_blocks_and_304_decomposition.json, both Revision-2 figures
+python src/pc506_revision4_asm304.py                 # Point 1 -> results/asm304_fullcohort_rev4.json, results/asm_table65_source_rows.csv
+python src/pc506_revision4_overload_and_paired.py    # Points 2, 4 -> results/rev4_overload_and_paired.json, per_grain_events_rev4.csv, overload_waveforms_rev4.csv, loading_schedules_rev4.json
+python src/pc506_revision4_opara830_reversals.py     # Point 3 -> results/v3_reversal_stresses_rev4.csv, results/opara830_reversal_errors_rev4.json
+#   optional: --zips <folder with OPARA-830 variable_amplitude.zip> rebuilds data/opara830_va_reversals_c1-2000.csv
+python src/opara830_cycle_summary.py --dir <folder with both OPARA-830 zips> --out opara830_cycle_summary.csv
+python src/pc506_revision4_figures.py                # both figures from the Revision-4 outputs
+python src/pc506_revision4_build_docs.py --check     # tables in report and README match the JSON files
 ```
 
-Part A takes about 9 min (original run) to 28 min (Windows test machine); its 250 MPa-dependent outputs vary slightly by platform (Section 3). Run Part A before Part B: `src/pc506_revision2_v3_audit.py` reads `results/factored_convergence_and_cohorts.json` and overwrites `figures/pc506_v3_blind_validation.png` and `figures/pc506_316l_results.png`.
+Revision-4 outputs were produced on one machine (Python 3.12.10, NumPy 2.5.3, Windows; recorded in each JSON). Earlier revisions' scripts and outputs are kept unchanged (`src/pc506_revision1_*` to `src/pc506_revision3_*`, `results/*rev2*`, `results/*rev3*`); `src/pc506_revision3_v3_and_304.py` needs pandas and contains the superseded 304 quantile.
 
 ## References
 

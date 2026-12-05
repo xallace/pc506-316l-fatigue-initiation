@@ -1,0 +1,676 @@
+{
+  "script": "src/pc506_revision4_asm304.py",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "source": {
+    "citation": "S. S. Manson & G. R. Halford, Fatigue and Durability of Structural Materials, ASM International (2006), Ch. 6 'Cumulative Fatigue Damage', Table 6.5, p. 150, DOI 10.31399/asm.tb.fdsm.t69870123",
+    "endpoint": "specimen failure life under total-strain control (cycles to failure); not the simulated grain-level energy crossing N_g,th",
+    "source_check": "values as transcribed in src/pc506_316l_v3_blind_validation.py since commit 9aca944; not re-read against the printed table in Revision-4",
+    "rows_csv": "results/asm_table65_source_rows.csv"
+  },
+  "quantile_definition": {
+    "G": 48,
+    "primary": "t24_km50 = 24th ordered crossing of all 48 grains = Kaplan-Meier 50th percentile (smallest t with S_KM(t) <= 0.5; censoring only at the horizon)",
+    "also_reported": "t25 and midpoint_24_25 = (t24 + t25)/2 = np.median of 48 values",
+    "exact": "cycle-by-cycle stepping until >= 25 grains crossed (ranks 24 and 25 observed)",
+    "extrapH": "stop after H level-2 cycles, complete uncrossed grains by last-cycle energy rate (Revision-3 rule), take the same ranks of the completed 48-grain vector",
+    "two_step_n2": "t_(k) - n1, cycles at level 2 from the start of block 2",
+    "ratio_scope": "CA-baseline-normalized ratios only for Tests 1-5 (delta_eps2 = 0.84 %, N2_CA_exp = 15,000); Tests 6-9 raw ratios only"
+  },
+  "Gc_frozen_J_m2": 7254.902,
+  "ca_425pct_anchor_check": {
+    "N1_CA_exp": 100.0,
+    "exact": {
+      "t24_km50": 95.0,
+      "t25": 96.0,
+      "midpoint_24_25": 95.5
+    },
+    "extrap40": {
+      "t24_km50": 94.6,
+      "t25": 96.3,
+      "midpoint_24_25": 95.5
+    },
+    "exact_cycles_run": 96
+  },
+  "ca_084pct_baseline": {
+    "N2_CA_exp": 15000.0,
+    "exact": {
+      "t24_km50": 2964.0,
+      "t25": 3049.0,
+      "midpoint_24_25": 3006.5
+    },
+    "extrap80": {
+      "t24_km50": 2964.5,
+      "t25": 3041.8,
+      "midpoint_24_25": 3003.2
+    },
+    "exact_cycles_run": 3049,
+    "extrap80_err_vs_exact_pct": {
+      "t24_km50": 0.02,
+      "midpoint_24_25": -0.11
+    },
+    "ratio_exact_t24_over_exp": 0.1976,
+    "revision3_subset_nanmedian_reproduced": 2143.0,
+    "revision3_subset_note": "Revision-3 reported np.nanmedian of the crossed subset at its stop rule (first 25 crossings); superseded by t24_km50 above.",
+    "init_cycle_exact_per_grain": [
+      644.0,
+      1576.0,
+      null,
+      null,
+      1648.0,
+      null,
+      2109.0,
+      3049.0,
+      2902.0,
+      1386.0,
+      null,
+      2394.0,
+      1237.0,
+      null,
+      2051.0,
+      null,
+      null,
+      1035.0,
+      null,
+      2419.0,
+      null,
+      null,
+      1518.0,
+      null,
+      1398.0,
+      2454.0,
+      2446.0,
+      2820.0,
+      null,
+      2143.0,
+      null,
+      null,
+      1060.0,
+      2829.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      2964.0,
+      2707.0,
+      null,
+      2174.0,
+      null,
+      2735.0,
+      null,
+      null,
+      848.0
+    ]
+  },
+  "tests": [
+    {
+      "test": 1,
+      "n1": 10,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.84,
+      "n2_exp_failure": 9461,
+      "N2_CA_exp": 15000.0,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 2439,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 2420.0,
+        "t25": 2439.0,
+        "midpoint_24_25": 2429.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 2465.4,
+        "t25": 2530.3,
+        "midpoint_24_25": 2497.8
+      },
+      "n2_extrap200": {
+        "t24_km50": 2475.8,
+        "t25": 2478.5,
+        "midpoint_24_25": 2477.1
+      },
+      "n2_extrap500": {
+        "t24_km50": 2421.5,
+        "t25": 2437.4,
+        "midpoint_24_25": 2429.5
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 1.88,
+          "midpoint_24_25": 2.81
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 2.31,
+          "midpoint_24_25": 1.96
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": 0.06,
+          "midpoint_24_25": 0.0
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.2558,
+          "midpoint_24_25": 0.2568
+        },
+        "extrap60": {
+          "t24_km50": 0.2606,
+          "midpoint_24_25": 0.264
+        }
+      },
+      "normalized_ratio_tests1_5": {
+        "definition": "(n2_pred / N2_CA_model) / (n2_exp / N2_CA_exp), same quantile and same method (exact/exact or extrap/extrap) in numerator and denominator",
+        "exact": {
+          "t24_km50": 1.2945,
+          "midpoint_24_25": 1.2812
+        },
+        "extrap": {
+          "t24_km50": 1.3185,
+          "midpoint_24_25": 1.3187
+        },
+        "remaining_life_fraction_model_exact_t24": 0.8165,
+        "remaining_life_fraction_exp": 0.6307
+      }
+    },
+    {
+      "test": 2,
+      "n1": 22,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.84,
+      "n2_exp_failure": 7812,
+      "N2_CA_exp": 15000.0,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 2205,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 2170.0,
+        "t25": 2205.0,
+        "midpoint_24_25": 2187.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 2089.8,
+        "t25": 2270.2,
+        "midpoint_24_25": 2180.0
+      },
+      "n2_extrap200": {
+        "t24_km50": 2099.9,
+        "t25": 2223.7,
+        "midpoint_24_25": 2161.8
+      },
+      "n2_extrap500": {
+        "t24_km50": 2168.5,
+        "t25": 2187.1,
+        "midpoint_24_25": 2177.8
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": -3.7,
+          "midpoint_24_25": -0.34
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": -3.23,
+          "midpoint_24_25": -1.17
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": -0.07,
+          "midpoint_24_25": -0.44
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.2778,
+          "midpoint_24_25": 0.28
+        },
+        "extrap60": {
+          "t24_km50": 0.2675,
+          "midpoint_24_25": 0.2791
+        }
+      },
+      "normalized_ratio_tests1_5": {
+        "definition": "(n2_pred / N2_CA_model) / (n2_exp / N2_CA_exp), same quantile and same method (exact/exact or extrap/extrap) in numerator and denominator",
+        "exact": {
+          "t24_km50": 1.4058,
+          "midpoint_24_25": 1.3971
+        },
+        "extrap": {
+          "t24_km50": 1.3536,
+          "midpoint_24_25": 1.3938
+        },
+        "remaining_life_fraction_model_exact_t24": 0.7321,
+        "remaining_life_fraction_exp": 0.5208
+      }
+    },
+    {
+      "test": 3,
+      "n1": 25,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.84,
+      "n2_exp_failure": 14440,
+      "N2_CA_exp": 15000.0,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 2140,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 2076.0,
+        "t25": 2140.0,
+        "midpoint_24_25": 2108.0
+      },
+      "n2_extrap60": {
+        "t24_km50": 2024.1,
+        "t25": 2171.2,
+        "midpoint_24_25": 2097.7
+      },
+      "n2_extrap200": {
+        "t24_km50": 2025.5,
+        "t25": 2126.4,
+        "midpoint_24_25": 2075.9
+      },
+      "n2_extrap500": {
+        "t24_km50": 2073.2,
+        "t25": 2111.6,
+        "midpoint_24_25": 2092.4
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": -2.5,
+          "midpoint_24_25": -0.49
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": -2.43,
+          "midpoint_24_25": -1.52
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": -0.13,
+          "midpoint_24_25": -0.74
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.1438,
+          "midpoint_24_25": 0.146
+        },
+        "extrap60": {
+          "t24_km50": 0.1402,
+          "midpoint_24_25": 0.1453
+        }
+      },
+      "normalized_ratio_tests1_5": {
+        "definition": "(n2_pred / N2_CA_model) / (n2_exp / N2_CA_exp), same quantile and same method (exact/exact or extrap/extrap) in numerator and denominator",
+        "exact": {
+          "t24_km50": 0.7276,
+          "midpoint_24_25": 0.7283
+        },
+        "extrap": {
+          "t24_km50": 0.7093,
+          "midpoint_24_25": 0.7256
+        },
+        "remaining_life_fraction_model_exact_t24": 0.7004,
+        "remaining_life_fraction_exp": 0.9627
+      }
+    },
+    {
+      "test": 4,
+      "n1": 35,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.84,
+      "n2_exp_failure": 9645,
+      "N2_CA_exp": 15000.0,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 1899,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 1780.0,
+        "t25": 1899.0,
+        "midpoint_24_25": 1839.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 1792.9,
+        "t25": 1853.1,
+        "midpoint_24_25": 1823.0
+      },
+      "n2_extrap200": {
+        "t24_km50": 1790.4,
+        "t25": 1818.5,
+        "midpoint_24_25": 1804.4
+      },
+      "n2_extrap500": {
+        "t24_km50": 1775.5,
+        "t25": 1869.0,
+        "midpoint_24_25": 1822.2
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 0.72,
+          "midpoint_24_25": -0.9
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 0.58,
+          "midpoint_24_25": -1.91
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": -0.25,
+          "midpoint_24_25": -0.94
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.1846,
+          "midpoint_24_25": 0.1907
+        },
+        "extrap60": {
+          "t24_km50": 0.1859,
+          "midpoint_24_25": 0.189
+        }
+      },
+      "normalized_ratio_tests1_5": {
+        "definition": "(n2_pred / N2_CA_model) / (n2_exp / N2_CA_exp), same quantile and same method (exact/exact or extrap/extrap) in numerator and denominator",
+        "exact": {
+          "t24_km50": 0.934,
+          "midpoint_24_25": 0.9515
+        },
+        "extrap": {
+          "t24_km50": 0.9406,
+          "midpoint_24_25": 0.9441
+        },
+        "remaining_life_fraction_model_exact_t24": 0.6005,
+        "remaining_life_fraction_exp": 0.643
+      }
+    },
+    {
+      "test": 5,
+      "n1": 46,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.84,
+      "n2_exp_failure": 7120,
+      "N2_CA_exp": 15000.0,
+      "n_crossed_block1": 2,
+      "level2_cycles_run_exact": 1595,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 1408.0,
+        "t25": 1595.0,
+        "midpoint_24_25": 1501.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 1503.6,
+        "t25": 1531.1,
+        "midpoint_24_25": 1517.3
+      },
+      "n2_extrap200": {
+        "t24_km50": 1470.6,
+        "t25": 1542.7,
+        "midpoint_24_25": 1506.7
+      },
+      "n2_extrap500": {
+        "t24_km50": 1411.4,
+        "t25": 1610.1,
+        "midpoint_24_25": 1510.7
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 6.79,
+          "midpoint_24_25": 1.05
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 4.45,
+          "midpoint_24_25": 0.35
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": 0.24,
+          "midpoint_24_25": 0.61
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.1978,
+          "midpoint_24_25": 0.2109
+        },
+        "extrap60": {
+          "t24_km50": 0.2112,
+          "midpoint_24_25": 0.2131
+        }
+      },
+      "normalized_ratio_tests1_5": {
+        "definition": "(n2_pred / N2_CA_model) / (n2_exp / N2_CA_exp), same quantile and same method (exact/exact or extrap/extrap) in numerator and denominator",
+        "exact": {
+          "t24_km50": 1.0008,
+          "midpoint_24_25": 1.0521
+        },
+        "extrap": {
+          "t24_km50": 1.0686,
+          "midpoint_24_25": 1.0644
+        },
+        "remaining_life_fraction_model_exact_t24": 0.475,
+        "remaining_life_fraction_exp": 0.4747
+      }
+    },
+    {
+      "test": 6,
+      "n1": 70,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.87,
+      "n2_exp_failure": 5481,
+      "N2_CA_exp": null,
+      "n_crossed_block1": 9,
+      "level2_cycles_run_exact": 727,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 691.0,
+        "t25": 727.0,
+        "midpoint_24_25": 709.0
+      },
+      "n2_extrap60": {
+        "t24_km50": 720.9,
+        "t25": 732.6,
+        "midpoint_24_25": 726.8
+      },
+      "n2_extrap200": {
+        "t24_km50": 714.3,
+        "t25": 720.5,
+        "midpoint_24_25": 717.4
+      },
+      "n2_extrap500": {
+        "t24_km50": 690.6,
+        "t25": 725.7,
+        "midpoint_24_25": 708.2
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 4.33,
+          "midpoint_24_25": 2.51
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 3.37,
+          "midpoint_24_25": 1.18
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": -0.06,
+          "midpoint_24_25": -0.11
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.1261,
+          "midpoint_24_25": 0.1294
+        },
+        "extrap60": {
+          "t24_km50": 0.1315,
+          "midpoint_24_25": 0.1326
+        }
+      },
+      "normalized_ratio_tests1_5": null
+    },
+    {
+      "test": 7,
+      "n1": 10,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 0.99,
+      "n2_exp_failure": 5438,
+      "N2_CA_exp": null,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 1861,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 1726.0,
+        "t25": 1861.0,
+        "midpoint_24_25": 1793.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 1740.1,
+        "t25": 1839.6,
+        "midpoint_24_25": 1789.9
+      },
+      "n2_extrap200": {
+        "t24_km50": 1743.5,
+        "t25": 1845.7,
+        "midpoint_24_25": 1794.6
+      },
+      "n2_extrap500": {
+        "t24_km50": 1728.3,
+        "t25": 1852.8,
+        "midpoint_24_25": 1790.6
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 0.82,
+          "midpoint_24_25": -0.2
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 1.01,
+          "midpoint_24_25": 0.06
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": 0.13,
+          "midpoint_24_25": -0.16
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.3174,
+          "midpoint_24_25": 0.3298
+        },
+        "extrap60": {
+          "t24_km50": 0.32,
+          "midpoint_24_25": 0.3291
+        }
+      },
+      "normalized_ratio_tests1_5": null
+    },
+    {
+      "test": 8,
+      "n1": 35,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 1.17,
+      "n2_exp_failure": 1899,
+      "N2_CA_exp": null,
+      "n_crossed_block1": 0,
+      "level2_cycles_run_exact": 839,
+      "n_crossed_at_stop": 25,
+      "n2_exact": {
+        "t24_km50": 784.0,
+        "t25": 839.0,
+        "midpoint_24_25": 811.5
+      },
+      "n2_extrap60": {
+        "t24_km50": 795.6,
+        "t25": 861.9,
+        "midpoint_24_25": 828.8
+      },
+      "n2_extrap200": {
+        "t24_km50": 787.6,
+        "t25": 840.7,
+        "midpoint_24_25": 814.1
+      },
+      "n2_extrap500": {
+        "t24_km50": 783.7,
+        "t25": 838.4,
+        "midpoint_24_25": 811.0
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": 1.48,
+          "midpoint_24_25": 2.13
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": 0.46,
+          "midpoint_24_25": 0.32
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": -0.04,
+          "midpoint_24_25": -0.06
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.4128,
+          "midpoint_24_25": 0.4273
+        },
+        "extrap60": {
+          "t24_km50": 0.419,
+          "midpoint_24_25": 0.4364
+        }
+      },
+      "normalized_ratio_tests1_5": null
+    },
+    {
+      "test": 9,
+      "n1": 70,
+      "delta_eps1_pct": 4.25,
+      "delta_eps2_pct": 1.4,
+      "n2_exp_failure": 576,
+      "N2_CA_exp": null,
+      "n_crossed_block1": 9,
+      "level2_cycles_run_exact": 500,
+      "n_crossed_at_stop": 34,
+      "n2_exact": {
+        "t24_km50": 204.0,
+        "t25": 220.0,
+        "midpoint_24_25": 212.0
+      },
+      "n2_extrap60": {
+        "t24_km50": 203.2,
+        "t25": 219.3,
+        "midpoint_24_25": 211.3
+      },
+      "n2_extrap200": {
+        "t24_km50": 203.7,
+        "t25": 219.8,
+        "midpoint_24_25": 211.7
+      },
+      "n2_extrap500": {
+        "t24_km50": 204.0,
+        "t25": 220.0,
+        "midpoint_24_25": 212.0
+      },
+      "errors_pct": {
+        "extrap60_vs_exact": {
+          "t24_km50": -0.39,
+          "midpoint_24_25": -0.33
+        },
+        "extrap200_vs_exact": {
+          "t24_km50": -0.15,
+          "midpoint_24_25": -0.14
+        },
+        "extrap500_vs_exact": {
+          "t24_km50": 0.0,
+          "midpoint_24_25": 0.0
+        }
+      },
+      "raw_ratio_pred_over_exp": {
+        "exact": {
+          "t24_km50": 0.3542,
+          "midpoint_24_25": 0.3681
+        },
+        "extrap60": {
+          "t24_km50": 0.3528,
+          "midpoint_24_25": 0.3668
+        }
+      },
+      "normalized_ratio_tests1_5": null
+    }
+  ],
+  "total_elapsed_s": 782.4
+}
