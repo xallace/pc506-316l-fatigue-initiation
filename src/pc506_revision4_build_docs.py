@@ -532,7 +532,11 @@ def build_report(d, carried):
         f"Revision-4 outputs were produced on one machine ({asm_facts(d)['env']}; recorded in each JSON). Earlier revisions' scripts and outputs are kept unchanged (`src/pc506_revision1_*` to "
         "`src/pc506_revision3_*`, `results/*rev2*`, `results/*rev3*`); `src/pc506_revision3_v3_and_304.py` needs "
         "pandas and contains the superseded 304 quantile.", "",
-        carried["references"].rstrip(), "",
+        # author list of reference 10 corrected against Crossref (10.1080/14786435.2025.2533966), checked 2026-12-05
+        carried["references"].replace(
+            "10. P. Szlosarek, A. Pawar, S. Henkel, *Variable strain",
+            "10. R. Szlosarek, V. H. Pawar, S. Henkel, P. Nitzsche, M. Kröger, H. Biermann, *Variable strain").rstrip(),
+        "",
     ]
     return "\n".join(parts)
 
@@ -647,7 +651,12 @@ def build_issue_body(d, live, commit):
     out = replace_section(live, "Result", result)
     out = replace_section(out, "Materials", f"{REPO_URL} (commit `{commit}`)")
     tools = replace_section_text(live, "Tools used")
-    tools = tools.rstrip().rstrip(".") + "; Claude Code (Anthropic) for Revision-4 code, runs and consistency checks."
+    old_cc = "Claude Code (Anthropic) for Revision-2 repository integration and consistency checks"
+    if old_cc in tools:
+        tools = tools.replace(old_cc, "Claude Code (Anthropic) for Revision-2 repository integration and for "
+                                      "Revision-4 code, runs and consistency checks")
+    else:
+        tools = tools.rstrip().rstrip(".") + "; Claude Code (Anthropic) for Revision-4 code, runs and consistency checks."
     out = replace_section(out, "Tools used", tools)
     notes = replace_section_text(live, "Notes").split("\n")
     notes = [("- **Revision history:** initial submission (commit `36e26e9`), Revision-1 (commit `04299e2`), "
@@ -656,10 +665,14 @@ def build_issue_body(d, live, commit):
               "1.18$) are retracted as discretization artifacts, and all quantitative specimen-level "
               "$50\\,\\mu\\text{m}$ initiation claims are withdrawn.")
              if ln.startswith("- **Revision history:**") else ln for ln in notes]
-    notes = [("- **Determinism:** within a fixed environment the solvers are bit-for-bit deterministic "
-              "(`seed=2026`); Revision-4 outputs record Python/NumPy/platform, and "
-              "`results/rev4_overload_and_paired.json` lists the re-run of every archived Revision-3 value.")
-             if ln.startswith("- **Determinism:**") else ln for ln in notes]
+    rf, ar = recon_facts(d), asm_recon_facts(d)
+    notes = [("- **Determinism and platform:** within a fixed environment `src/pc506_316l_model.py` is "
+              "bit-for-bit deterministic (`seed=2026`). Across machines, the stress-controlled exact no-jump values "
+              f"match the archived Revision-3 run ({rf['n_exact_same']} of {rf['n_exact']} identical), the jumped "
+              f"250 MPa-dependent values differ by up to {rf['j_max']}, and the strain-controlled 304 two-step "
+              f"exact values by up to {ar['max_cyc']} cycles ({ar['max_pct']}) (report Sections 2.3 and 4). "
+              "Revision-4 outputs record Python/NumPy/platform.")
+             if ln.startswith("- **Determinism") else ln for ln in notes]
     out = replace_section(out, "Notes", "\n".join(notes))
     return out
 
@@ -705,6 +718,9 @@ def build_comment(d, commit):
         "",
         b["P4_RECON"], "", b["T_RECON"], "", b["P4_PAIRED"], "", b["T_MINER"], "",
         b["T_PAIRED"], "",
+        "Also corrected: the author list of report reference 10 (Szlosarek et al., *Phil. Mag.* 106(7), 2025), "
+        "checked against Crossref.",
+        "",
     ])
 
 
