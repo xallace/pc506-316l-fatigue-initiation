@@ -1,0 +1,34 @@
+{
+  "revision": "revision-3",
+  "v2_stress_controlled_316L_actual_code_params": {
+    "source": "pc506_316l_model.default_316l_params()",
+    "tau_0_MPa": 52.0,
+    "K_f": 28.0,
+    "beta_cs": 0.2,
+    "tau_cs_MPa": 105.0,
+    "G_c_J_m2": 260.0,
+    "rho_0_m_m2": 1000000000000.0,
+    "y_c0_m": 2.6e-08,
+    "y_c_max_m": 7e-08,
+    "H_bz_MPa": 22000.0
+  },
+  "v3_strain_controlled_transition_paths_reconciled_with_code": {
+    "code_file": "src/pc506_316l_v3_blind_validation.py (lines 466-513)",
+    "waveform": "Symmetric piecewise-linear triangular uniaxial total-strain ramp, n_sub=16 equal substeps per cycle (dt = 1.0/16).",
+    "compression_transition_mode_comp": {
+      "step_first_cycle_c0": "Ramps directly from prev_rev (0.0 at Cycle 1; -prev_eps_a at step changes, so -1.0% at Cycle 1001) UP to +eps_a in 8 substeps, then DOWN to -eps_a in 8 substeps. prev_rev is updated to -eps_a.",
+      "step_subsequent_cycles": "Cycles c=1..99 run -eps_a -> +eps_a -> -eps_a in 8+8 substeps.",
+      "cycle_1001_vs_1002_note": "Because Cycle 1001 s_hist includes the unload ramp from -1.0% to +0.1% (yielding sa=335.9, sm=+92.8 MPa), Cycle 1002 is the first complete +-0.1% closed loop (sa=195.0, sm=+208.2 MPa). In OPARA-830 reversal peaks, Cycle 1001 pairs the first +0.1% peak after unloading with the subsequent -0.1% valley (sa=176.1, sm=+209.2 MPa)."
+    },
+    "tension_transition_mode_tens": {
+      "step_first_cycle_c0": "Exact mirror: ramps directly from prev_rev (0.0 at Cycle 1; +prev_eps_a at step changes, so +1.0% at Cycle 1001) DOWN to -eps_a in 8 substeps, then UP to +eps_a in 8 substeps. prev_rev is updated to +eps_a.",
+      "step_subsequent_cycles": "Cycles c=1..99 run +eps_a -> -eps_a -> +eps_a in 8+8 substeps.",
+      "cycle_1001_vs_1002_note": "Exact negative mirror of compression_transition (Cycle 1002: sa=195.0, sm=-208.2 MPa vs. OPARA-830 Cycle 1001: sa=177.6, sm=-213.1 MPa)."
+    }
+  },
+  "asm_304_source_and_endpoint": {
+    "source_table": "S. S. Manson & G. R. Halford, Fatigue and Durability of Structural Materials (ASM International, 2006), Ch. 6, Table 6.5, p. 150, DOI 10.31399/asm.tb.fdsm.t69870123",
+    "experimental_endpoint": "Macroscopic specimen total failure life n2 (cycles to failure), distinct from simulated grain-level energy-threshold crossing N_g,th.",
+    "baseline_attribution_scope": "Restricted strictly to Tests 1-5 (delta_eps2 = 0.84%, where N2_exp = 15,000 is explicitly tabulated in ASM Ch. 6). Tests 6-9 (0.87%-1.40%) lack tabulated CA reference lives in Table 6.5."
+  }
+}

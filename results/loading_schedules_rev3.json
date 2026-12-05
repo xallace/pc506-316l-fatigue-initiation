@@ -1,0 +1,342 @@
+{
+  "HiLo_290_to_250": {
+    "block1_sigma_a_MPa": 290.0,
+    "block1_cycles": 302,
+    "block2_sigma_a_MPa": 250.0,
+    "censor_limit": 3000000
+  },
+  "LoHi_250_to_290": {
+    "block1_sigma_a_MPa": 250.0,
+    "block1_cycles": 6729,
+    "block2_sigma_a_MPa": 290.0,
+    "censor_limit": 3000000
+  },
+  "SingleOL_420_to_250": {
+    "warmup_cycles_250": 50,
+    "overload_smax_MPa": 420.0,
+    "overload_smin_MPa": 0.0,
+    "post_sigma_a_MPa": 250.0,
+    "censor_limit": 3000000
+  },
+  "RandomBlocks_seed777": {
+    "seed": 777,
+    "n_blocks": 60,
+    "total_cycles": 77967,
+    "blocks": [
+      {
+        "block": 1,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1205
+      },
+      {
+        "block": 2,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1265
+      },
+      {
+        "block": 3,
+        "sigma_a_MPa": 320.0,
+        "n_cycles": 1143
+      },
+      {
+        "block": 4,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 892
+      },
+      {
+        "block": 5,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1337
+      },
+      {
+        "block": 6,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1579
+      },
+      {
+        "block": 7,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 2392
+      },
+      {
+        "block": 8,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 615
+      },
+      {
+        "block": 9,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1527
+      },
+      {
+        "block": 10,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1859
+      },
+      {
+        "block": 11,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 574
+      },
+      {
+        "block": 12,
+        "sigma_a_MPa": 320.0,
+        "n_cycles": 592
+      },
+      {
+        "block": 13,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1377
+      },
+      {
+        "block": 14,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 567
+      },
+      {
+        "block": 15,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 2148
+      },
+      {
+        "block": 16,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1146
+      },
+      {
+        "block": 17,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1794
+      },
+      {
+        "block": 18,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 755
+      },
+      {
+        "block": 19,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 994
+      },
+      {
+        "block": 20,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 2284
+      },
+      {
+        "block": 21,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 856
+      },
+      {
+        "block": 22,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 648
+      },
+      {
+        "block": 23,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1577
+      },
+      {
+        "block": 24,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1122
+      },
+      {
+        "block": 25,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 2068
+      },
+      {
+        "block": 26,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 586
+      },
+      {
+        "block": 27,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 2397
+      },
+      {
+        "block": 28,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 810
+      },
+      {
+        "block": 29,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 850
+      },
+      {
+        "block": 30,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1425
+      },
+      {
+        "block": 31,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 995
+      },
+      {
+        "block": 32,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 2196
+      },
+      {
+        "block": 33,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 2466
+      },
+      {
+        "block": 34,
+        "sigma_a_MPa": 320.0,
+        "n_cycles": 1141
+      },
+      {
+        "block": 35,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1367
+      },
+      {
+        "block": 36,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 2110
+      },
+      {
+        "block": 37,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1086
+      },
+      {
+        "block": 38,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1931
+      },
+      {
+        "block": 39,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 545
+      },
+      {
+        "block": 40,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1977
+      },
+      {
+        "block": 41,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1683
+      },
+      {
+        "block": 42,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 2113
+      },
+      {
+        "block": 43,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1702
+      },
+      {
+        "block": 44,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1294
+      },
+      {
+        "block": 45,
+        "sigma_a_MPa": 320.0,
+        "n_cycles": 533
+      },
+      {
+        "block": 46,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 612
+      },
+      {
+        "block": 47,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 2020
+      },
+      {
+        "block": 48,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 931
+      },
+      {
+        "block": 49,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1828
+      },
+      {
+        "block": 50,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 953
+      },
+      {
+        "block": 51,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 588
+      },
+      {
+        "block": 52,
+        "sigma_a_MPa": 290.0,
+        "n_cycles": 1955
+      },
+      {
+        "block": 53,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 795
+      },
+      {
+        "block": 54,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 550
+      },
+      {
+        "block": 55,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 1577
+      },
+      {
+        "block": 56,
+        "sigma_a_MPa": 320.0,
+        "n_cycles": 1444
+      },
+      {
+        "block": 57,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 674
+      },
+      {
+        "block": 58,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 721
+      },
+      {
+        "block": 59,
+        "sigma_a_MPa": 250.0,
+        "n_cycles": 687
+      },
+      {
+        "block": 60,
+        "sigma_a_MPa": 225.0,
+        "n_cycles": 1109
+      }
+    ]
+  },
+  "revision": "revision-3",
+  "overload_waveforms": {
+    "FullyReversed_OL_360_to_250": {
+      "previous_mislabel": "Single Tensile OL (corrected in Revision-3)",
+      "cycle_1_waveform": "Fully reversed triangular cycle: 0 -> +360 -> 0 -> -360 -> 0 MPa (R = -1, tension-first, n_sub equal substeps)",
+      "cycles_2_to_horizon": "Constant-amplitude fully reversed +-250 MPa (R = -1), horizon = 3,000,000 cycles",
+      "code_call": "model.run_single_cycle(360.0, -360.0, n_substeps=n_sub)"
+    },
+    "TensileOnly_OL_360_to_250": {
+      "cycle_1_waveform": "Tensile-only excursion: 0 -> +360 -> 0 MPa (R = 0, s_max = +360 MPa, s_min = 0 MPa, zero compressive stress, n_sub equal substeps)",
+      "cycles_2_to_horizon": "Constant-amplitude fully reversed +-250 MPa (R = -1), horizon = 3,000,000 cycles",
+      "code_call": "model.run_single_cycle(360.0, 0.0, n_substeps=n_sub)"
+    }
+  }
+}

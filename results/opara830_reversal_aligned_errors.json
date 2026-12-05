@@ -1,0 +1,326 @@
+{
+  "source_dataset": {
+    "name": "OPARA-830: Variable total strain amplitude loading of 316L",
+    "doi": "10.25532/OPARA-830",
+    "license": "CC BY-NC-SA 4.0",
+    "reversal_pairing_convention": "Cycle N pairs reversal N and reversal N+0.5 from *_peaks.txt; verified against hysteresis files to 1.0-1.8 MPa median sigma_a agreement."
+  },
+  "compression_transition": {
+    "mode": "compression_transition",
+    "alignment_cycles_999_1004": [
+      {
+        "cycle": 999,
+        "exp_smax": 440.26,
+        "exp_smin": -452.93,
+        "exp_sa": 446.59,
+        "exp_sm": -6.34,
+        "mod_smax": 511.37,
+        "mod_smin": -511.29,
+        "mod_sa": 511.33,
+        "mod_sm": 0.04
+      },
+      {
+        "cycle": 1000,
+        "exp_smax": 439.96,
+        "exp_smin": -453.42,
+        "exp_sa": 446.69,
+        "exp_sm": -6.73,
+        "mod_smax": 511.6,
+        "mod_smin": -511.2,
+        "mod_sa": 511.4,
+        "mod_sm": 0.2
+      },
+      {
+        "cycle": 1001,
+        "exp_smax": 385.33,
+        "exp_smin": 33.11,
+        "exp_sa": 176.11,
+        "exp_sm": 209.22,
+        "mod_smax": 428.63,
+        "mod_smin": -243.08,
+        "mod_sa": 335.85,
+        "mod_sm": 92.78
+      },
+      {
+        "cycle": 1002,
+        "exp_smax": 378.87,
+        "exp_smin": 24.85,
+        "exp_sa": 177.01,
+        "exp_sm": 201.86,
+        "mod_smax": 403.23,
+        "mod_smin": 13.23,
+        "mod_sa": 195.0,
+        "mod_sm": 208.23
+      },
+      {
+        "cycle": 1003,
+        "exp_smax": 375.48,
+        "exp_smin": 21.93,
+        "exp_sa": 176.78,
+        "exp_sm": 198.7,
+        "mod_smax": 395.54,
+        "mod_smin": 5.54,
+        "mod_sa": 195.0,
+        "mod_sm": 200.54
+      },
+      {
+        "cycle": 1004,
+        "exp_smax": 374.11,
+        "exp_smin": 20.85,
+        "exp_sa": 176.63,
+        "exp_sm": 197.48,
+        "mod_smax": 391.84,
+        "mod_smin": 1.84,
+        "mod_sa": 195.0,
+        "mod_sm": 196.84
+      }
+    ],
+    "block1_cycles_1_1000": {
+      "sa": {
+        "rmse_MPa": 78.17,
+        "mae_MPa": 74.31,
+        "bias_MPa": 74.31
+      },
+      "sm": {
+        "rmse_MPa": 9.73,
+        "mae_MPa": 7.22,
+        "bias_MPa": -2.49
+      },
+      "smax": {
+        "rmse_MPa": 78.78,
+        "mae_MPa": 71.83,
+        "bias_MPa": 71.82
+      },
+      "smin": {
+        "rmse_MPa": 78.78,
+        "mae_MPa": 76.8,
+        "bias_MPa": -76.8
+      }
+    },
+    "block2_cycles_1001_2000": {
+      "sa": {
+        "rmse_MPa": 57.5,
+        "mae_MPa": 53.26,
+        "bias_MPa": 53.26
+      },
+      "sm": {
+        "rmse_MPa": 20.6,
+        "mae_MPa": 12.18,
+        "bias_MPa": -5.99
+      },
+      "smax": {
+        "rmse_MPa": 59.88,
+        "mae_MPa": 52.45,
+        "bias_MPa": 47.27
+      },
+      "smin": {
+        "rmse_MPa": 62.25,
+        "mae_MPa": 59.25,
+        "bias_MPa": -59.25
+      }
+    },
+    "relaxation_window_1001_1400": {
+      "sa": {
+        "rmse_MPa": 31.66,
+        "mae_MPa": 29.48,
+        "bias_MPa": 29.48
+      },
+      "sm": {
+        "rmse_MPa": 31.91,
+        "mae_MPa": 22.72,
+        "bias_MPa": -22.68
+      },
+      "smax": {
+        "rmse_MPa": 24.26,
+        "mae_MPa": 19.74,
+        "bias_MPa": 6.8
+      },
+      "smin": {
+        "rmse_MPa": 58.76,
+        "mae_MPa": 52.16,
+        "bias_MPa": -52.16
+      }
+    },
+    "all_2000_cycles": {
+      "sa": {
+        "rmse_MPa": 68.62,
+        "mae_MPa": 63.79,
+        "bias_MPa": 63.79
+      },
+      "sm": {
+        "rmse_MPa": 16.11,
+        "mae_MPa": 9.7,
+        "bias_MPa": -4.24
+      },
+      "smax": {
+        "rmse_MPa": 69.97,
+        "mae_MPa": 62.14,
+        "bias_MPa": 59.55
+      },
+      "smin": {
+        "rmse_MPa": 71.0,
+        "mae_MPa": 68.03,
+        "bias_MPa": -68.03
+      }
+    }
+  },
+  "tension_transition": {
+    "mode": "tension_transition",
+    "alignment_cycles_999_1004": [
+      {
+        "cycle": 999,
+        "exp_smax": 444.12,
+        "exp_smin": -451.94,
+        "exp_sa": 448.03,
+        "exp_sm": -3.91,
+        "mod_smax": 511.29,
+        "mod_smin": -511.37,
+        "mod_sa": 511.33,
+        "mod_sm": -0.04
+      },
+      {
+        "cycle": 1000,
+        "exp_smax": 443.92,
+        "exp_smin": -452.08,
+        "exp_sa": 448.0,
+        "exp_sm": -4.08,
+        "mod_smax": 511.2,
+        "mod_smin": -511.6,
+        "mod_sa": 511.4,
+        "mod_sm": -0.2
+      },
+      {
+        "cycle": 1001,
+        "exp_smax": -35.53,
+        "exp_smin": -390.71,
+        "exp_sa": 177.59,
+        "exp_sm": -213.12,
+        "mod_smax": 243.08,
+        "mod_smin": -428.63,
+        "mod_sa": 335.85,
+        "mod_sm": -92.78
+      },
+      {
+        "cycle": 1002,
+        "exp_smax": -26.44,
+        "exp_smin": -381.85,
+        "exp_sa": 177.71,
+        "exp_sm": -204.14,
+        "mod_smax": -13.23,
+        "mod_smin": -403.23,
+        "mod_sa": 195.0,
+        "mod_sm": -208.23
+      },
+      {
+        "cycle": 1003,
+        "exp_smax": -22.19,
+        "exp_smin": -377.69,
+        "exp_sa": 177.75,
+        "exp_sm": -199.94,
+        "mod_smax": -5.54,
+        "mod_smin": -395.54,
+        "mod_sa": 195.0,
+        "mod_sm": -200.54
+      },
+      {
+        "cycle": 1004,
+        "exp_smax": -19.99,
+        "exp_smin": -375.19,
+        "exp_sa": 177.6,
+        "exp_sm": -197.59,
+        "mod_smax": -1.84,
+        "mod_smin": -391.84,
+        "mod_sa": 195.0,
+        "mod_sm": -196.84
+      }
+    ],
+    "block1_cycles_1_1000": {
+      "sa": {
+        "rmse_MPa": 74.76,
+        "mae_MPa": 70.75,
+        "bias_MPa": 70.75
+      },
+      "sm": {
+        "rmse_MPa": 8.69,
+        "mae_MPa": 6.02,
+        "bias_MPa": -2.86
+      },
+      "smax": {
+        "rmse_MPa": 74.67,
+        "mae_MPa": 67.9,
+        "bias_MPa": 67.89
+      },
+      "smin": {
+        "rmse_MPa": 75.86,
+        "mae_MPa": 73.61,
+        "bias_MPa": -73.61
+      }
+    },
+    "block2_cycles_1001_2000": {
+      "sa": {
+        "rmse_MPa": 55.98,
+        "mae_MPa": 51.68,
+        "bias_MPa": 51.68
+      },
+      "sm": {
+        "rmse_MPa": 21.24,
+        "mae_MPa": 11.8,
+        "bias_MPa": 10.75
+      },
+      "smax": {
+        "rmse_MPa": 66.61,
+        "mae_MPa": 62.42,
+        "bias_MPa": 62.42
+      },
+      "smin": {
+        "rmse_MPa": 52.29,
+        "mae_MPa": 47.18,
+        "bias_MPa": -40.93
+      }
+    },
+    "relaxation_window_1001_1400": {
+      "sa": {
+        "rmse_MPa": 30.07,
+        "mae_MPa": 27.92,
+        "bias_MPa": 27.92
+      },
+      "sm": {
+        "rmse_MPa": 33.27,
+        "mae_MPa": 24.02,
+        "bias_MPa": 21.38
+      },
+      "smax": {
+        "rmse_MPa": 58.39,
+        "mae_MPa": 49.3,
+        "bias_MPa": 49.3
+      },
+      "smin": {
+        "rmse_MPa": 24.73,
+        "mae_MPa": 22.16,
+        "bias_MPa": -6.53
+      }
+    },
+    "all_2000_cycles": {
+      "sa": {
+        "rmse_MPa": 66.04,
+        "mae_MPa": 61.21,
+        "bias_MPa": 61.21
+      },
+      "sm": {
+        "rmse_MPa": 16.23,
+        "mae_MPa": 8.91,
+        "bias_MPa": 3.94
+      },
+      "smax": {
+        "rmse_MPa": 70.75,
+        "mae_MPa": 65.16,
+        "bias_MPa": 65.16
+      },
+      "smin": {
+        "rmse_MPa": 65.15,
+        "mae_MPa": 60.4,
+        "bias_MPa": -57.27
+      }
+    }
+  }
+}
