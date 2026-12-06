@@ -1,0 +1,2843 @@
+{
+  "script": "src/pc506_revision5_time_basis.py",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "time_basis": {
+    "source": "Szlosarek, Pawar, Henkel, Nitzsche, Kroeger, Biermann, Phil. Mag. 106(7) 617-633 (2025), DOI 10.1080/14786435.2025.2533966, p. 619: strain rate 4e-3 1/s, R_eps = -1, ASTM E606, MTS Landmark 250, RT; CA 0.3-1.0 %, VA 0.1-1.0 %",
+    "opara830_time_stamps": "none: all files have the columns 'cycle, strain in mm/mm, stress in N/mm^2' (*_peaks.txt, *_peak_values.txt, *_hysteresis.txt in both zips)",
+    "eps_dot_per_s": 0.004,
+    "physical_rule": "dt = |eps_target - eps_prev| / eps_dot for every substep (initial ramp, monotonic check, CA cycles, VA cycles, first cycle after an amplitude step)",
+    "cycle_fraction_rule": "Revision-1..4: dt = 1/16 per cycle substep (period 1 s at every amplitude), dt = 0.05 for the initial ramp and the monotonic check",
+    "period_examples_s": {
+      "0.1%": 1.0,
+      "0.3%": 3.0,
+      "1.0%": 10.0
+    },
+    "dt_enters": "viscoplastic increment dgamma = gamma_dot_0 * dt * f(overstress) and the stored-energy slip-rate factor (|dgamma|/dt)^0.72 in StrainControlledCP316L.step_strain",
+    "tensile_test_rate": "not reported in the paper; the monotonic check uses the same 4e-3 1/s"
+  },
+  "regression_cycle_fraction_vs_rev4": {
+    "compared": "cycle_fraction run vs results/v3_reversal_stresses_rev4.csv (model reversal stresses, 3 decimals, cycles 1-2000, both modes)",
+    "max_abs_diff_MPa": 0.0,
+    "identical_to_3_decimals": true
+  },
+  "ca_checks": {
+    "cycle_fraction": {
+      "rp02_model_MPa": 336.840724951659,
+      "rp02_target_MPa": 390.0,
+      "monotonic_dt_s": 0.05,
+      "by_amplitude": {
+        "0.3": {
+          "sigma_a_model_MPa": 358.42546572860704,
+          "sigma_a_model_cycle1_MPa": 346.4956945597023,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 262.7831705320004,
+          "diff_vs_RO_MPa": 95.64229519660665,
+          "opara830_sigma_a_c241_250_MPa": 285.833932,
+          "opara830_eps_a_c241_250_pct": 0.30183635200000003,
+          "diff_vs_opara830_MPa": 72.59153372860703
+        },
+        "0.4": {
+          "sigma_a_model_MPa": 397.65113870142886,
+          "sigma_a_model_cycle1_MPa": 384.97128452012976,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 316.2325395,
+          "opara830_eps_a_c241_250_pct": 0.40008706499999996,
+          "diff_vs_opara830_MPa": 81.41859920142889
+        },
+        "0.5": {
+          "sigma_a_model_MPa": 428.8217009601534,
+          "sigma_a_model_cycle1_MPa": 413.43132266943326,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 343.29461610810574,
+          "diff_vs_RO_MPa": 85.52708485204766
+        },
+        "0.6": {
+          "sigma_a_model_MPa": 451.31380954865654,
+          "sigma_a_model_cycle1_MPa": 435.3394930668165,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 364.72704000000004,
+          "opara830_eps_a_c241_250_pct": 0.599998976,
+          "diff_vs_opara830_MPa": 86.58676954865649
+        },
+        "0.7": {
+          "sigma_a_model_MPa": 470.61528758829246,
+          "sigma_a_model_cycle1_MPa": 452.97662492403697,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 405.29511871687646,
+          "diff_vs_RO_MPa": 65.320168871416
+        },
+        "0.8": {
+          "sigma_a_model_MPa": 486.6821735848016,
+          "sigma_a_model_cycle1_MPa": 468.3293668475634,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 411.7914145,
+          "opara830_eps_a_c241_250_pct": 0.799984462,
+          "diff_vs_opara830_MPa": 74.89075908480163
+        },
+        "1.0": {
+          "sigma_a_model_MPa": 512.7898329531135,
+          "sigma_a_model_cycle1_MPa": 493.8145905653719,
+          "cycle_period_s": 1.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 480.0454482230515,
+          "diff_vs_RO_MPa": 32.74438473006205,
+          "opara830_sigma_a_c241_250_MPa": 457.1759005,
+          "opara830_eps_a_c241_250_pct": 0.9999467895,
+          "diff_vs_opara830_MPa": 55.613932453113534
+        }
+      },
+      "vs_RO_d05": {
+        "rmse_MPa": 73.82623190049867,
+        "bias_MPa": 69.80848341253309,
+        "n": 4
+      },
+      "vs_opara830_ca": {
+        "rmse_MPa": 74.96308825690659,
+        "bias_MPa": 74.22031880332152,
+        "n": 5
+      }
+    },
+    "physical": {
+      "rp02_model_MPa": 336.5873563174662,
+      "rp02_target_MPa": 390.0,
+      "monotonic_dt_s": 0.05128205128205129,
+      "by_amplitude": {
+        "0.3": {
+          "sigma_a_model_MPa": 347.9409137670145,
+          "sigma_a_model_cycle1_MPa": 336.7249304260139,
+          "cycle_period_s": 3.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 262.7831705320004,
+          "diff_vs_RO_MPa": 85.1577432350141,
+          "opara830_sigma_a_c241_250_MPa": 285.833932,
+          "opara830_eps_a_c241_250_pct": 0.30183635200000003,
+          "diff_vs_opara830_MPa": 62.106981767014474
+        },
+        "0.4": {
+          "sigma_a_model_MPa": 382.31965190509607,
+          "sigma_a_model_cycle1_MPa": 371.99613860376,
+          "cycle_period_s": 4.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 316.2325395,
+          "opara830_eps_a_c241_250_pct": 0.40008706499999996,
+          "diff_vs_opara830_MPa": 66.0871124050961
+        },
+        "0.5": {
+          "sigma_a_model_MPa": 410.38475372902104,
+          "sigma_a_model_cycle1_MPa": 397.4319848975353,
+          "cycle_period_s": 5.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 343.29461610810574,
+          "diff_vs_RO_MPa": 67.0901376209153
+        },
+        "0.6": {
+          "sigma_a_model_MPa": 431.3426122112529,
+          "sigma_a_model_cycle1_MPa": 417.9920112688796,
+          "cycle_period_s": 6.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 364.72704000000004,
+          "opara830_eps_a_c241_250_pct": 0.599998976,
+          "diff_vs_opara830_MPa": 66.61557221125287
+        },
+        "0.7": {
+          "sigma_a_model_MPa": 449.2462494080613,
+          "sigma_a_model_cycle1_MPa": 434.76322192558393,
+          "cycle_period_s": 6.999999999999999,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 405.29511871687646,
+          "diff_vs_RO_MPa": 43.95113069118486
+        },
+        "0.8": {
+          "sigma_a_model_MPa": 463.9942431078299,
+          "sigma_a_model_cycle1_MPa": 449.759694278942,
+          "cycle_period_s": 8.0,
+          "grains_crossed_by_250": 0,
+          "opara830_sigma_a_c241_250_MPa": 411.7914145,
+          "opara830_eps_a_c241_250_pct": 0.799984462,
+          "diff_vs_opara830_MPa": 52.20282860782993
+        },
+        "1.0": {
+          "sigma_a_model_MPa": 489.901191364895,
+          "sigma_a_model_cycle1_MPa": 474.3264705344709,
+          "cycle_period_s": 10.0,
+          "grains_crossed_by_250": 0,
+          "target_RO_d05_MPa": 480.0454482230515,
+          "diff_vs_RO_MPa": 9.855743141843504,
+          "opara830_sigma_a_c241_250_MPa": 457.1759005,
+          "opara830_eps_a_c241_250_pct": 0.9999467895,
+          "diff_vs_opara830_MPa": 32.72529086489499
+        }
+      },
+      "vs_RO_d05": {
+        "rmse_MPa": 58.697881905537166,
+        "bias_MPa": 51.51368867223944,
+        "n": 4
+      },
+      "vs_opara830_ca": {
+        "rmse_MPa": 57.3733353538648,
+        "bias_MPa": 55.94755717121767,
+        "n": 5
+      }
+    }
+  },
+  "ca_reference": {
+    "RO_d05": "Szlosarek Eqs. (8)-(9) at d = 0.5: n' = 0.39695, K' = 3342.1 MPa (code uses 3342, 0.397), E = 195 GPa",
+    "opara830": "data/opara830_ca_reversals_c1-250.csv, reversal-point sigma_a, mean of cycles 241-250 (same window as the model)",
+    "szlosarek_table3_Nf": {
+      "1.0": 1334,
+      "0.8": 2920,
+      "0.6": 7860,
+      "0.4": 30945,
+      "0.3": 65535
+    }
+  },
+  "va": {
+    "cycle_fraction": {
+      "compression_transition": {
+        "windows": {
+          "block1_1_1000": {
+            "amplitude": {
+              "rmse_MPa": 78.17329696224806,
+              "bias_MPa": 74.30903096677616,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 9.734309191237212,
+              "bias_MPa": -2.4877684135109903,
+              "n_cycles": 1000
+            }
+          },
+          "block1_101_1000": {
+            "amplitude": {
+              "rmse_MPa": 82.14673444902584,
+              "bias_MPa": 80.40638795531467,
+              "n_cycles": 900
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.782217952285574,
+              "bias_MPa": -1.0075882799853935,
+              "n_cycles": 900
+            }
+          },
+          "block2_1001_2000": {
+            "amplitude": {
+              "rmse_MPa": 57.282492498416005,
+              "bias_MPa": 53.124702961799585,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 20.28782070197914,
+              "bias_MPa": -5.849976908817196,
+              "n_cycles": 1000
+            }
+          },
+          "relax_1001_1400": {
+            "amplitude": {
+              "rmse_MPa": 30.65406096809823,
+              "bias_MPa": 29.127415870766946,
+              "n_cycles": 400
+            },
+            "mean_stress": {
+              "rmse_MPa": 31.395302023097983,
+              "bias_MPa": -22.33279936511087,
+              "n_cycles": 400
+            }
+          },
+          "all_1_2000": {
+            "amplitude": {
+              "rmse_MPa": 68.52863746193597,
+              "bias_MPa": 63.716866964287874,
+              "n_cycles": 2000
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.911512251609818,
+              "bias_MPa": -4.168872661164093,
+              "n_cycles": 2000
+            }
+          },
+          "all_101_2000": {
+            "amplitude": {
+              "rmse_MPa": 70.167323814339,
+              "bias_MPa": 66.04760637978042,
+              "n_cycles": 1900
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.911106445051713,
+              "bias_MPa": -3.5562138741073954,
+              "n_cycles": 1900
+            }
+          },
+          "flagged_1_100": {
+            "amplitude": {
+              "rmse_MPa": 19.438872233987407,
+              "bias_MPa": 19.432818069929553,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.91922061072808,
+              "bias_MPa": -15.80938961524136,
+              "n_cycles": 100
+            }
+          }
+        },
+        "mean_stress_relaxation": {
+          "model_sigma_m_1001": 233.12726254127168,
+          "exp_sigma_m_1001": 209.22206,
+          "model_sigma_m_1400": 1.4357403222379048,
+          "exp_sigma_m_1400": 1.3783850000000086,
+          "model_relaxed_1001_to_1400": 231.69152221903377,
+          "exp_relaxed_1001_to_1400": 207.843675,
+          "model_half_relaxation_cycle": 1101,
+          "exp_half_relaxation_cycle": 1102,
+          "sigma_m_rmse_1001_1400": 31.395302023097983,
+          "sigma_m_bias_1001_1400": -22.33279936511087
+        },
+        "spot_cycles": {
+          "1": {
+            "model_sa": 194.85587128362198,
+            "model_sm": -0.05195796251358331,
+            "exp_sa": 170.994675,
+            "exp_sm": 0.43101500000000215
+          },
+          "99": {
+            "model_sa": 194.99221506728696,
+            "model_sm": -0.00239717861030897,
+            "exp_sa": 175.51952,
+            "exp_sm": 16.877379999999988
+          },
+          "100": {
+            "model_sa": 194.99229292409072,
+            "model_sm": -0.002394262250476231,
+            "exp_sa": 175.677525,
+            "exp_sm": 16.842645000000005
+          },
+          "101": {
+            "model_sa": 285.2533464591477,
+            "model_sm": -6.959017852859887,
+            "exp_sa": 256.302595,
+            "exp_sm": 26.639844999999994
+          },
+          "1000": {
+            "model_sa": 511.26485052768135,
+            "model_sm": -0.016165289357445545,
+            "exp_sa": 446.68849,
+            "exp_sm": -6.729780000000005
+          },
+          "1001": {
+            "model_sa": 195.3065704500099,
+            "model_sm": 233.12726254127168,
+            "exp_sa": 176.10994,
+            "exp_sm": 209.22206
+          },
+          "1002": {
+            "model_sa": 195.0,
+            "model_sm": 208.2018911459432,
+            "exp_sa": 177.00883,
+            "exp_sm": 201.85946
+          },
+          "1100": {
+            "model_sa": 195.0,
+            "model_sm": 184.75018724607241,
+            "exp_sa": 179.111795,
+            "exp_sm": 198.341485
+          },
+          "1101": {
+            "model_sa": 340.1496550815639,
+            "model_sm": 84.5676634045107,
+            "exp_sa": 300.5861,
+            "exp_sm": 109.96963
+          },
+          "1150": {
+            "model_sa": 335.9613353155752,
+            "model_sm": 14.005002063988087,
+            "exp_sa": 302.0671,
+            "exp_sm": 73.73438000000002
+          },
+          "1200": {
+            "model_sa": 335.76185418474637,
+            "model_sm": 12.91660827451227,
+            "exp_sa": 301.669975,
+            "exp_sm": 71.510655
+          },
+          "1300": {
+            "model_sa": 388.8875680766595,
+            "model_sm": 4.065352168767419,
+            "exp_sa": 358.86462,
+            "exp_sm": 17.054840000000013
+          },
+          "1350": {
+            "model_sa": 422.3318785836875,
+            "model_sm": 1.6485773199297284,
+            "exp_sa": 381.02875,
+            "exp_sm": 3.256500000000017
+          },
+          "1400": {
+            "model_sa": 421.8332301485977,
+            "model_sm": 1.4357403222379048,
+            "exp_sa": 373.54211499999997,
+            "exp_sm": 1.3783850000000086
+          }
+        },
+        "per_step": [
+          {
+            "block": 1,
+            "cycles": "1-100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 19.438872233987407,
+              "bias_MPa": 19.432818069929553,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.91922061072808,
+              "bias_MPa": -15.80938961524136,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              0.43101500000000215,
+              16.842645000000005
+            ],
+            "model_sigma_m_first_last": [
+              -0.05195796251358331,
+              -0.002394262250476231
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "101-200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 47.88338784848292,
+              "bias_MPa": 47.79262719495012,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 22.523798446156952,
+              "bias_MPa": -22.358990142909555,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              26.639844999999994,
+              19.597115000000002
+            ],
+            "model_sigma_m_first_last": [
+              -6.959017852859887,
+              0.018517514515252742
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "201-300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 62.726442620073556,
+              "bias_MPa": 62.58614075457044,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.154364134088487,
+              "bias_MPa": -8.03539705904134,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              10.077149999999989,
+              6.723680000000002
+            ],
+            "model_sigma_m_first_last": [
+              -5.344422326009095,
+              -0.014508201576290958
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "301-400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 77.00095990322392,
+              "bias_MPa": 76.93627301879933,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.3659359278125596,
+              "bias_MPa": -2.2715022645149965,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              2.3212449999999762,
+              1.0485850000000028
+            ],
+            "model_sigma_m_first_last": [
+              -4.37563184209057,
+              -0.022251600381849812
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "401-500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 90.32456237040172,
+              "bias_MPa": 90.29092421094757,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 1.1338304173270974,
+              "bias_MPa": 0.8919875082248848,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -0.40856999999999744,
+              -1.7665250000000015
+            ],
+            "model_sigma_m_first_last": [
+              -3.491458559273241,
+              -0.026267249858136665
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "501-600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 97.85727367620787,
+              "bias_MPa": 97.8509190470426,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.6138356617789915,
+              "bias_MPa": 2.5757954003047154,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.077574999999996,
+              -2.027934999999985
+            ],
+            "model_sigma_m_first_last": [
+              -2.746491574192504,
+              -0.02177134267043357
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "601-700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 99.2245847677666,
+              "bias_MPa": 99.20815810364253,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.5678015970719836,
+              "bias_MPa": 3.526486336183018,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.9117549999999994,
+              -4.74054000000001
+            ],
+            "model_sigma_m_first_last": [
+              -2.399385697717122,
+              -0.0918782140075507
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "701-800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 94.28375642855478,
+              "bias_MPa": 94.22636475402422,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.691733591170206,
+              "bias_MPa": 4.67010581388235,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.199995000000001,
+              -5.211410000000001
+            ],
+            "model_sigma_m_first_last": [
+              -2.3628599854695835,
+              -0.0186779505277741
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "801-900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 84.12093261254732,
+              "bias_MPa": 84.00715020124198,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 5.640834511638928,
+              "bias_MPa": 5.62062129679805,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.588225000000023,
+              -5.291470000000004
+            ],
+            "model_sigma_m_first_last": [
+              -2.2302057114771117,
+              -0.28918871813775127
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "901-1000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 70.9249725636119,
+              "bias_MPa": 70.7589343126132,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.3289075809157564,
+              "bias_MPa": 6.312598591204339,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.461720000000014,
+              -6.729780000000005
+            ],
+            "model_sigma_m_first_last": [
+              -1.7992166379015657,
+              -0.016165289357445545
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1001-1100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 17.012295577925748,
+              "bias_MPa": 17.0032079045001,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 12.354749931475641,
+              "bias_MPa": -11.216293811867466,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              209.22206,
+              198.341485
+            ],
+            "model_sigma_m_first_last": [
+              233.12726254127168,
+              184.75018724607241
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1101-1200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 33.85777325689559,
+              "bias_MPa": 33.85113752148966,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 58.992156721187435,
+              "bias_MPa": -58.844512483146275,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              109.96963,
+              71.510655
+            ],
+            "model_sigma_m_first_last": [
+              84.5676634045107,
+              12.91660827451227
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1201-1300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 25.128991716943712,
+              "bias_MPa": 24.893361141335436,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 17.28033313058211,
+              "bias_MPa": -16.83105775316917,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              47.858030000000014,
+              17.054840000000013
+            ],
+            "model_sigma_m_first_last": [
+              9.414672578931942,
+              4.065352168767419
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1301-1400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 41.12727294493571,
+              "bias_MPa": 40.76195691574258,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.3668446497917546,
+              "bias_MPa": -2.439333412260558,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              13.367815000000007,
+              1.3783850000000086
+            ],
+            "model_sigma_m_first_last": [
+              -1.1300433174205864,
+              1.4357403222379048
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1401-1500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 59.8976164104858,
+              "bias_MPa": 59.78277145379041,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.644114385594198,
+              "bias_MPa": 2.5057634578553394,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              0.18716499999999314,
+              -2.0379900000000077
+            ],
+            "model_sigma_m_first_last": [
+              -2.1387224126351896,
+              0.820508192470669
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1501-1600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 73.07878892228764,
+              "bias_MPa": 73.06213794670062,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.147306082449494,
+              "bias_MPa": 4.120677440801439,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.4831549999999822,
+              -3.5191349999999773
+            ],
+            "model_sigma_m_first_last": [
+              -2.3004475077950985,
+              0.560771179953349
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1601-1700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 77.82076867106815,
+              "bias_MPa": 77.81237026890467,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 5.078305304206169,
+              "bias_MPa": 5.05916178797127,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.288530000000009,
+              -5.079129999999992
+            ],
+            "model_sigma_m_first_last": [
+              -1.880181174944596,
+              0.37007514576217204
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1701-1800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 76.15554211735208,
+              "bias_MPa": 76.10841632280005,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.009788181788107,
+              "bias_MPa": 5.988406014584712,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.894380000000012,
+              -5.35539
+            ],
+            "model_sigma_m_first_last": [
+              -1.995538724361836,
+              0.36227984343346975
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1801-1900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 69.1593084976429,
+              "bias_MPa": 69.06012669581315,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.297947232935967,
+              "bias_MPa": 6.281956579619746,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.452530000000024,
+              -6.741680000000002
+            ],
+            "model_sigma_m_first_last": [
+              -1.7704732561125525,
+              -0.047022773950430974
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1901-2000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 59.052275378223364,
+              "bias_MPa": 58.91154344691917,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.894517034804492,
+              "bias_MPa": 6.875463091439009,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.770125000000007,
+              -7.051060000000007
+            ],
+            "model_sigma_m_first_last": [
+              -1.8738799872000982,
+              0.1063037670542144
+            ]
+          }
+        ],
+        "model_time_at_cycle_1000_s": 1000.0,
+        "model_time_at_cycle_2000_s": 2000.0
+      },
+      "tension_transition": {
+        "windows": {
+          "block1_1_1000": {
+            "amplitude": {
+              "rmse_MPa": 74.76154829689428,
+              "bias_MPa": 70.74888885177616,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.693325432563787,
+              "bias_MPa": -2.86336509148901,
+              "n_cycles": 1000
+            }
+          },
+          "block1_101_1000": {
+            "amplitude": {
+              "rmse_MPa": 78.60582396652177,
+              "bias_MPa": 76.74129463309244,
+              "n_cycles": 900
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.13714975218734,
+              "bias_MPa": -1.784716375570161,
+              "n_cycles": 900
+            }
+          },
+          "block2_1001_2000": {
+            "amplitude": {
+              "rmse_MPa": 55.76641660298171,
+              "bias_MPa": 51.537919046799594,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 20.90487222185748,
+              "bias_MPa": 10.609234443817195,
+              "n_cycles": 1000
+            }
+          },
+          "relax_1001_1400": {
+            "amplitude": {
+              "rmse_MPa": 29.019360530566452,
+              "bias_MPa": 27.56693777076695,
+              "n_cycles": 400
+            },
+            "mean_stress": {
+              "rmse_MPa": 32.73352860900547,
+              "bias_MPa": 21.037184065110868,
+              "n_cycles": 400
+            }
+          },
+          "all_1_2000": {
+            "amplitude": {
+              "rmse_MPa": 65.95143032749998,
+              "bias_MPa": 61.14340394928787,
+              "n_cycles": 2000
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.009178456258283,
+              "bias_MPa": 3.8729346761640926,
+              "n_cycles": 2000
+            }
+          },
+          "all_101_2000": {
+            "amplitude": {
+              "rmse_MPa": 67.55458310077681,
+              "bias_MPa": 63.476360113990935,
+              "n_cycles": 1900
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.166983380574365,
+              "bias_MPa": 4.738415634633712,
+              "n_cycles": 1900
+            }
+          },
+          "flagged_1_100": {
+            "amplitude": {
+              "rmse_MPa": 16.822930315086587,
+              "bias_MPa": 16.81723681992955,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 12.642002055010938,
+              "bias_MPa": -12.571203534758643,
+              "n_cycles": 100
+            }
+          }
+        },
+        "mean_stress_relaxation": {
+          "model_sigma_m_1001": -233.12726254127168,
+          "exp_sigma_m_1001": -213.1196,
+          "model_sigma_m_1400": -1.4357403222379048,
+          "exp_sigma_m_1400": -6.845124999999996,
+          "model_relaxed_1001_to_1400": -231.69152221903377,
+          "exp_relaxed_1001_to_1400": -206.274475,
+          "model_half_relaxation_cycle": 1101,
+          "exp_half_relaxation_cycle": 1102,
+          "sigma_m_rmse_1001_1400": 32.73352860900547,
+          "sigma_m_bias_1001_1400": 21.037184065110868
+        },
+        "spot_cycles": {
+          "1": {
+            "model_sa": 194.85587128362198,
+            "model_sm": 0.05195796251358331,
+            "exp_sa": 179.72084,
+            "exp_sm": 4.727159999999998
+          },
+          "99": {
+            "model_sa": 194.99221506728696,
+            "model_sm": 0.00239717861030897,
+            "exp_sa": 177.894455,
+            "exp_sm": 13.325434999999999
+          },
+          "100": {
+            "model_sa": 194.99229292409072,
+            "model_sm": 0.002394262250476231,
+            "exp_sa": 175.51435,
+            "exp_sm": 15.630809999999997
+          },
+          "101": {
+            "model_sa": 285.2533464591477,
+            "model_sm": 6.959017852859887,
+            "exp_sa": 263.09029499999997,
+            "exp_sm": 33.47077499999999
+          },
+          "1000": {
+            "model_sa": 511.26485052768135,
+            "model_sm": 0.016165289357445545,
+            "exp_sa": 447.999325,
+            "exp_sm": -4.082854999999995
+          },
+          "1001": {
+            "model_sa": 195.3065704500099,
+            "model_sm": -233.12726254127168,
+            "exp_sa": 177.59427,
+            "exp_sm": -213.1196
+          },
+          "1002": {
+            "model_sa": 195.0,
+            "model_sm": -208.2018911459432,
+            "exp_sa": 177.70637000000002,
+            "exp_sm": -204.14174
+          },
+          "1100": {
+            "model_sa": 195.0,
+            "model_sm": -184.75018724607241,
+            "exp_sa": 179.201245,
+            "exp_sm": -175.859885
+          },
+          "1101": {
+            "model_sa": 340.1496550815639,
+            "model_sm": -84.5676634045107,
+            "exp_sa": 303.05065,
+            "exp_sm": -111.64914999999999
+          },
+          "1150": {
+            "model_sa": 335.9613353155752,
+            "model_sm": -14.005002063988087,
+            "exp_sa": 304.219585,
+            "exp_sm": -75.86140499999999
+          },
+          "1200": {
+            "model_sa": 335.76185418474637,
+            "model_sm": -12.91660827451227,
+            "exp_sa": 303.708535,
+            "exp_sm": -73.46166500000001
+          },
+          "1300": {
+            "model_sa": 388.8875680766595,
+            "model_sm": -4.065352168767419,
+            "exp_sa": 359.87838999999997,
+            "exp_sm": -22.121430000000004
+          },
+          "1350": {
+            "model_sa": 422.3318785836875,
+            "model_sm": -1.6485773199297284,
+            "exp_sa": 383.085175,
+            "exp_sm": -7.97213499999998
+          },
+          "1400": {
+            "model_sa": 421.8332301485977,
+            "model_sm": -1.4357403222379048,
+            "exp_sa": 375.796995,
+            "exp_sm": -6.845124999999996
+          }
+        },
+        "per_step": [
+          {
+            "block": 1,
+            "cycles": "1-100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 16.822930315086587,
+              "bias_MPa": 16.81723681992955,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 12.642002055010938,
+              "bias_MPa": -12.571203534758643,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              4.727159999999998,
+              15.630809999999997
+            ],
+            "model_sigma_m_first_last": [
+              0.05195796251358331,
+              0.002394262250476231
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "101-200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 43.70249513392145,
+              "bias_MPa": 43.60583099495012,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 21.790547490793685,
+              "bias_MPa": -21.65613515709044,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              33.47077499999999,
+              19.248575000000017
+            ],
+            "model_sigma_m_first_last": [
+              6.959017852859887,
+              -0.018517514515252742
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "201-300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 58.010280301909,
+              "bias_MPa": 57.874904804570434,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 7.8386843294001824,
+              "bias_MPa": -7.727937990958658,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              14.636124999999993,
+              6.656080000000003
+            ],
+            "model_sigma_m_first_last": [
+              5.344422326009095,
+              0.014508201576290958
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "301-400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 72.49632172163979,
+              "bias_MPa": 72.42259501879931,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.3825488758969455,
+              "bias_MPa": -2.262283135485003,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              5.342410000000001,
+              1.7719549999999913
+            ],
+            "model_sigma_m_first_last": [
+              4.37563184209057,
+              0.022251600381849812
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "401-500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 86.40003175575104,
+              "bias_MPa": 86.36065471094754,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 0.48735136177588617,
+              "bias_MPa": -0.05322320822488649,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              1.4093000000000018,
+              -0.374494999999996
+            ],
+            "model_sigma_m_first_last": [
+              3.491458559273241,
+              0.026267249858136665
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "501-600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 94.17944301545607,
+              "bias_MPa": 94.1722778470426,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 1.8587027957492075,
+              "bias_MPa": 1.8044720996952877,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -1.5490600000000256,
+              -1.830964999999992
+            ],
+            "model_sigma_m_first_last": [
+              2.746491574192504,
+              0.02177134267043357
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "601-700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 95.62933309857598,
+              "bias_MPa": 95.61248675364251,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.6266237665840984,
+              "bias_MPa": 2.5856561138169845,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.015164999999996,
+              -1.558684999999997
+            ],
+            "model_sigma_m_first_last": [
+              2.399385697717122,
+              0.0918782140075507
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "701-800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 90.91710916931065,
+              "bias_MPa": 90.86031700402422,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.121682738091273,
+              "bias_MPa": 3.0906745361176515,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.50403,
+              -3.5447049999999933
+            ],
+            "model_sigma_m_first_last": [
+              2.3628599854695835,
+              0.0186779505277741
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "801-900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 81.25574521186844,
+              "bias_MPa": 81.14114315124198,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.085863325449171,
+              "bias_MPa": 4.061303153201949,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.619065000000006,
+              -3.1600500000000125
+            ],
+            "model_sigma_m_first_last": [
+              2.2302057114771117,
+              0.28918871813775127
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "901-1000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 68.78185440712647,
+              "bias_MPa": 68.62144141261321,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.115672681307802,
+              "bias_MPa": 4.09502620879566,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.7209000000000003,
+              -4.082854999999995
+            ],
+            "model_sigma_m_first_last": [
+              1.7992166379015657,
+              0.016165289357445545
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1001-1100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 16.582494360244194,
+              "bias_MPa": 16.577750454500098,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.384417375724832,
+              "bias_MPa": -5.324507938132536,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -213.1196,
+              -175.859885
+            ],
+            "model_sigma_m_first_last": [
+              -233.12726254127168,
+              -184.75018724607241
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1101-1200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 31.80709279676969,
+              "bias_MPa": 31.80058852148967,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 61.065460327655465,
+              "bias_MPa": 60.92404608314628,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -111.64914999999999,
+              -73.46166500000001
+            ],
+            "model_sigma_m_first_last": [
+              -84.5676634045107,
+              -12.91660827451227
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1201-1300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 23.319029797198667,
+              "bias_MPa": 23.061962691335438,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 21.295547582749126,
+              "bias_MPa": 20.928827503169167,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -51.195009999999996,
+              -22.121430000000004
+            ],
+            "model_sigma_m_first_last": [
+              -9.414672578931942,
+              -4.065352168767419
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1301-1400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 39.21792600762441,
+              "bias_MPa": 38.82744941574258,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 7.917323012310713,
+              "bias_MPa": 7.6203706122605555,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -18.412169999999975,
+              -6.845124999999996
+            ],
+            "model_sigma_m_first_last": [
+              1.1300433174205864,
+              -1.4357403222379048
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1401-1500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 57.83762076105716,
+              "bias_MPa": 57.71627660379041,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.084200851151855,
+              "bias_MPa": 3.9827242921446624,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.910214999999994,
+              -3.4420499999999947
+            ],
+            "model_sigma_m_first_last": [
+              2.1387224126351896,
+              -0.820508192470669
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1501-1600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 71.11214933885961,
+              "bias_MPa": 71.09373924670062,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.326180137263541,
+              "bias_MPa": 3.2824207591985584,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.367085000000003,
+              -4.2105849999999805
+            ],
+            "model_sigma_m_first_last": [
+              2.3004475077950985,
+              -0.560771179953349
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1601-1700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 76.04404440337323,
+              "bias_MPa": 76.03654656890468,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.1869256059339124,
+              "bias_MPa": 3.1376957120287305,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.653365000000008,
+              -2.1447900000000004
+            ],
+            "model_sigma_m_first_last": [
+              1.880181174944596,
+              -0.37007514576217204
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1701-1800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 74.5850403216405,
+              "bias_MPa": 74.54002982280004,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.1032765890820606,
+              "bias_MPa": 3.069311885415292,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.815640000000002,
+              -3.1128400000000056
+            ],
+            "model_sigma_m_first_last": [
+              1.995538724361836,
+              -0.36227984343346975
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1801-1900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 67.94641575924547,
+              "bias_MPa": 67.84616149581316,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.050368337969695,
+              "bias_MPa": 3.999702620380254,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.4812200000000075,
+              -4.3710900000000095
+            ],
+            "model_sigma_m_first_last": [
+              1.7704732561125525,
+              0.047022773950430974
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1901-2000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 58.01698512106453,
+              "bias_MPa": 57.878685646919195,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.501640851751973,
+              "bias_MPa": 4.47175290856099,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.501159999999999,
+              -4.8361500000000035
+            ],
+            "model_sigma_m_first_last": [
+              1.8738799872000982,
+              -0.1063037670542144
+            ]
+          }
+        ],
+        "model_time_at_cycle_1000_s": 1000.0,
+        "model_time_at_cycle_2000_s": 2000.0
+      }
+    },
+    "physical": {
+      "compression_transition": {
+        "windows": {
+          "block1_1_1000": {
+            "amplitude": {
+              "rmse_MPa": 61.14696355103878,
+              "bias_MPa": 58.56040651225633,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 9.72744806145176,
+              "bias_MPa": -2.504456874455946,
+              "n_cycles": 1000
+            }
+          },
+          "block1_101_1000": {
+            "amplitude": {
+              "rmse_MPa": 64.12803087576543,
+              "bias_MPa": 62.90791490851166,
+              "n_cycles": 900
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.774469361002987,
+              "bias_MPa": -1.026608132283229,
+              "n_cycles": 900
+            }
+          },
+          "block2_1001_2000": {
+            "amplitude": {
+              "rmse_MPa": 40.14623150880669,
+              "bias_MPa": 37.04997044711335,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 20.720957868123648,
+              "bias_MPa": -6.50712157319108,
+              "n_cycles": 1000
+            }
+          },
+          "relax_1001_1400": {
+            "amplitude": {
+              "rmse_MPa": 21.56993687497365,
+              "bias_MPa": 20.499800943052964,
+              "n_cycles": 400
+            },
+            "mean_stress": {
+              "rmse_MPa": 32.17149918627107,
+              "bias_MPa": -23.40577313490617,
+              "n_cycles": 400
+            }
+          },
+          "all_1_2000": {
+            "amplitude": {
+              "rmse_MPa": 51.72364573321745,
+              "bias_MPa": 47.80518847968484,
+              "n_cycles": 2000
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.186125860761074,
+              "bias_MPa": -4.505789223823513,
+              "n_cycles": 2000
+            }
+          },
+          "all_101_2000": {
+            "amplitude": {
+              "rmse_MPa": 52.87962404298194,
+              "bias_MPa": 49.298470455144134,
+              "n_cycles": 1900
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.200231906771183,
+              "bias_MPa": -3.9110888906557815,
+              "n_cycles": 1900
+            }
+          },
+          "flagged_1_100": {
+            "amplitude": {
+              "rmse_MPa": 19.438940791424972,
+              "bias_MPa": 19.432830945958262,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.915735759863399,
+              "bias_MPa": -15.8050955540104,
+              "n_cycles": 100
+            }
+          }
+        },
+        "mean_stress_relaxation": {
+          "model_sigma_m_1001": 215.47556707885536,
+          "exp_sigma_m_1001": 209.22206,
+          "model_sigma_m_1400": 1.0666747268525683,
+          "exp_sigma_m_1400": 1.3783850000000086,
+          "model_relaxed_1001_to_1400": 214.4088923520028,
+          "exp_relaxed_1001_to_1400": 207.843675,
+          "model_half_relaxation_cycle": 1101,
+          "exp_half_relaxation_cycle": 1102,
+          "sigma_m_rmse_1001_1400": 32.17149918627107,
+          "sigma_m_bias_1001_1400": -23.40577313490617
+        },
+        "spot_cycles": {
+          "1": {
+            "model_sa": 194.87910093029436,
+            "model_sm": 0.01900862295491379,
+            "exp_sa": 170.994675,
+            "exp_sm": 0.43101500000000215
+          },
+          "99": {
+            "model_sa": 194.99219458854952,
+            "model_sm": 0.00039837162476885624,
+            "exp_sa": 175.51952,
+            "exp_sm": 16.877379999999988
+          },
+          "100": {
+            "model_sa": 194.99227283287294,
+            "model_sm": 0.00039830461798828765,
+            "exp_sa": 175.677525,
+            "exp_sm": 16.842645000000005
+          },
+          "101": {
+            "model_sa": 280.97472277884776,
+            "model_sm": -5.69278879043884,
+            "exp_sa": 256.302595,
+            "exp_sm": 26.639844999999994
+          },
+          "1000": {
+            "model_sa": 488.673761203009,
+            "model_sm": -0.35728880264488794,
+            "exp_sa": 446.68849,
+            "exp_sm": -6.729780000000005
+          },
+          "1001": {
+            "model_sa": 195.00000000587067,
+            "model_sm": 215.47556707885536,
+            "exp_sa": 176.10994,
+            "exp_sm": 209.22206
+          },
+          "1002": {
+            "model_sa": 194.99999999999997,
+            "model_sm": 201.89817556470828,
+            "exp_sa": 177.00883,
+            "exp_sm": 201.85946
+          },
+          "1100": {
+            "model_sa": 195.0,
+            "model_sm": 182.37287737269907,
+            "exp_sa": 179.111795,
+            "exp_sm": 198.341485
+          },
+          "1101": {
+            "model_sa": 334.894083611355,
+            "model_sm": 84.77860975003325,
+            "exp_sa": 300.5861,
+            "exp_sm": 109.96963
+          },
+          "1150": {
+            "model_sa": 329.07633185159676,
+            "model_sm": 12.995934224770792,
+            "exp_sa": 302.0671,
+            "exp_sm": 73.73438000000002
+          },
+          "1200": {
+            "model_sa": 328.8718519882035,
+            "model_sm": 12.119456662238605,
+            "exp_sa": 301.669975,
+            "exp_sm": 71.510655
+          },
+          "1300": {
+            "model_sa": 376.55470105962615,
+            "model_sm": 3.9797078242329746,
+            "exp_sa": 358.86462,
+            "exp_sm": 17.054840000000013
+          },
+          "1350": {
+            "model_sa": 406.8802543935726,
+            "model_sm": 1.1652939604042274,
+            "exp_sa": 381.02875,
+            "exp_sm": 3.256500000000017
+          },
+          "1400": {
+            "model_sa": 406.2680879903344,
+            "model_sm": 1.0666747268525683,
+            "exp_sa": 373.54211499999997,
+            "exp_sm": 1.3783850000000086
+          }
+        },
+        "per_step": [
+          {
+            "block": 1,
+            "cycles": "1-100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 19.438940791424972,
+              "bias_MPa": 19.432830945958262,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 15.915735759863399,
+              "bias_MPa": -15.8050955540104,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              0.43101500000000215,
+              16.842645000000005
+            ],
+            "model_sigma_m_first_last": [
+              0.01900862295491379,
+              0.00039830461798828765
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "101-200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 43.2457196775609,
+              "bias_MPa": 43.14281140457466,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 22.50529407072028,
+              "bias_MPa": -22.347922303956317,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              26.639844999999994,
+              19.597115000000002
+            ],
+            "model_sigma_m_first_last": [
+              -5.69278879043884,
+              0.004763121989668662
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "201-300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 52.958031791909825,
+              "bias_MPa": 52.823101039612645,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.121717366982915,
+              "bias_MPa": -7.99917067823147,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              10.077149999999989,
+              6.723680000000002
+            ],
+            "model_sigma_m_first_last": [
+              -4.811606267917568,
+              0.0905484601002513
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "301-400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 62.399051582498444,
+              "bias_MPa": 62.342173325696194,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.4228083014914863,
+              "bias_MPa": -2.3382820685018855,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              2.3212449999999762,
+              1.0485850000000028
+            ],
+            "model_sigma_m_first_last": [
+              -3.846278040849313,
+              0.004732919688507309
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "401-500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 71.4936072274486,
+              "bias_MPa": 71.46755486692295,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 1.1023742427175083,
+              "bias_MPa": 0.8732570444700769,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -0.40856999999999744,
+              -1.7665250000000015
+            ],
+            "model_sigma_m_first_last": [
+              -2.9127970409005286,
+              -0.01869953201102703
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "501-600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 77.90685689952855,
+              "bias_MPa": 77.90163820703884,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.1710348827041717,
+              "bias_MPa": 2.12353247333591,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.077574999999996,
+              -2.027934999999985
+            ],
+            "model_sigma_m_first_last": [
+              -2.819952605085689,
+              -0.35179313648285415
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "601-700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 77.55422403591879,
+              "bias_MPa": 77.52183627759938,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.795359719790464,
+              "bias_MPa": 3.7551662300933675,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.9117549999999994,
+              -4.74054000000001
+            ],
+            "model_sigma_m_first_last": [
+              -1.8860368866032218,
+              0.15924836164211342
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "701-800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 71.79749768047806,
+              "bias_MPa": 71.72367752593806,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.926465279997017,
+              "bias_MPa": 4.907049403357524,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.199995000000001,
+              -5.211410000000001
+            ],
+            "model_sigma_m_first_last": [
+              -1.4320894003995477,
+              0.05736684757701482
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "801-900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 61.211429166310324,
+              "bias_MPa": 61.05072598492512,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 5.792681205489479,
+              "bias_MPa": 5.769580305997243,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.588225000000023,
+              -5.291470000000004
+            ],
+            "model_sigma_m_first_last": [
+              -1.8272328754871694,
+              -0.1109843936085042
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "901-1000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 48.43614796822144,
+              "bias_MPa": 48.1977155442971,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.036776151317515,
+              "bias_MPa": 6.017316402886479,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.461720000000014,
+              -6.729780000000005
+            ],
+            "model_sigma_m_first_last": [
+              -1.5911013679739767,
+              -0.35728880264488794
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1001-1100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 17.008863521547337,
+              "bias_MPa": 17.00014220005871,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 14.40671791389189,
+              "bias_MPa": -13.830754519223952,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              209.22206,
+              198.341485
+            ],
+            "model_sigma_m_first_last": [
+              215.47556707885536,
+              182.37287737269907
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1101-1200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 27.042685488455565,
+              "bias_MPa": 27.030964224097197,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 60.119928341502685,
+              "bias_MPa": -59.970094278974244,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              109.96963,
+              71.510655
+            ],
+            "model_sigma_m_first_last": [
+              84.77860975003325,
+              12.119456662238605
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1201-1300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 13.138787761921233,
+              "bias_MPa": 12.704747223415273,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 17.45475579426248,
+              "bias_MPa": -17.006366896168903,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              47.858030000000014,
+              17.054840000000013
+            ],
+            "model_sigma_m_first_last": [
+              10.39961027792387,
+              3.9797078242329746
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1301-1400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 25.84207202579607,
+              "bias_MPa": 25.263350124640667,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.659731533015734,
+              "bias_MPa": -2.8158768452575806,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              13.367815000000007,
+              1.3783850000000086
+            ],
+            "model_sigma_m_first_last": [
+              -0.9200684921972595,
+              1.0666747268525683
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1401-1500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 41.888371776851805,
+              "bias_MPa": 41.726487213161455,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.12053661738627,
+              "bias_MPa": 1.9578793185374639,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              0.18716499999999314,
+              -2.0379900000000077
+            ],
+            "model_sigma_m_first_last": [
+              -2.0164499601549437,
+              0.23012569051942933
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1501-1600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 53.22020965317803,
+              "bias_MPa": 53.198309291447565,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.5485651478853315,
+              "bias_MPa": 3.5205580243656773,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.4831549999999822,
+              -3.5191349999999773
+            ],
+            "model_sigma_m_first_last": [
+              -2.4131571938173124,
+              -0.10126470637445095
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1601-1700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 56.778434740344245,
+              "bias_MPa": 56.76641664233801,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.644771189912901,
+              "bias_MPa": 4.626513021046144,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.288530000000009,
+              -5.079129999999992
+            ],
+            "model_sigma_m_first_last": [
+              -1.799696838880493,
+              -0.11496100117491892
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1701-1800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 54.25663837824484,
+              "bias_MPa": 54.18313046608439,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 5.624788464677419,
+              "bias_MPa": 5.601638985903324,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -5.894380000000012,
+              -5.35539
+            ],
+            "model_sigma_m_first_last": [
+              -2.256496346650522,
+              0.14019313716823945
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1801-1900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 46.80929141233045,
+              "bias_MPa": 46.6603516702118,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.0968315907348885,
+              "bias_MPa": 6.078889255551967,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.452530000000024,
+              -6.741680000000002
+            ],
+            "model_sigma_m_first_last": [
+              -1.8011235956548433,
+              -0.13590846351118557
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1901-2000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 36.20000978709845,
+              "bias_MPa": 35.96580541567845,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 6.788742142498473,
+              "bias_MPa": 6.766398202309317,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.770125000000007,
+              -7.051060000000007
+            ],
+            "model_sigma_m_first_last": [
+              -1.5922081623803592,
+              0.33645336127645464
+            ]
+          }
+        ],
+        "model_time_at_cycle_1000_s": 5497.5,
+        "model_time_at_cycle_2000_s": 10997.5
+      },
+      "tension_transition": {
+        "windows": {
+          "block1_1_1000": {
+            "amplitude": {
+              "rmse_MPa": 57.67513485939889,
+              "bias_MPa": 55.00026439725632,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.701925843978476,
+              "bias_MPa": -2.8466766305440534,
+              "n_cycles": 1000
+            }
+          },
+          "block1_101_1000": {
+            "amplitude": {
+              "rmse_MPa": 60.53575711096776,
+              "bias_MPa": 59.242821586289445,
+              "n_cycles": 900
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.146723496103558,
+              "bias_MPa": -1.7656965232723254,
+              "n_cycles": 900
+            }
+          },
+          "block2_1001_2000": {
+            "amplitude": {
+              "rmse_MPa": 38.644351692613235,
+              "bias_MPa": 35.46318653211336,
+              "n_cycles": 1000
+            },
+            "mean_stress": {
+              "rmse_MPa": 21.253660179296286,
+              "bias_MPa": 11.266379108191078,
+              "n_cycles": 1000
+            }
+          },
+          "relax_1001_1400": {
+            "amplitude": {
+              "rmse_MPa": 20.021128590855565,
+              "bias_MPa": 18.939322843052967,
+              "n_cycles": 400
+            },
+            "mean_stress": {
+              "rmse_MPa": 33.2260937819532,
+              "bias_MPa": 22.11015783490617,
+              "n_cycles": 400
+            }
+          },
+          "all_1_2000": {
+            "amplitude": {
+              "rmse_MPa": 49.09076847428766,
+              "bias_MPa": 45.23172546468484,
+              "n_cycles": 2000
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.239482510398926,
+              "bias_MPa": 4.2098512388235125,
+              "n_cycles": 2000
+            }
+          },
+          "all_101_2000": {
+            "amplitude": {
+              "rmse_MPa": 50.217977583209304,
+              "bias_MPa": 46.72722418935466,
+              "n_cycles": 1900
+            },
+            "mean_stress": {
+              "rmse_MPa": 16.406838503097514,
+              "bias_MPa": 5.093290651182097,
+              "n_cycles": 1900
+            }
+          },
+          "flagged_1_100": {
+            "amplitude": {
+              "rmse_MPa": 16.82292511769995,
+              "bias_MPa": 16.817249695958264,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 12.645679121475176,
+              "bias_MPa": -12.5754975959896,
+              "n_cycles": 100
+            }
+          }
+        },
+        "mean_stress_relaxation": {
+          "model_sigma_m_1001": -215.47556707885536,
+          "exp_sigma_m_1001": -213.1196,
+          "model_sigma_m_1400": -1.0666747268525683,
+          "exp_sigma_m_1400": -6.845124999999996,
+          "model_relaxed_1001_to_1400": -214.4088923520028,
+          "exp_relaxed_1001_to_1400": -206.274475,
+          "model_half_relaxation_cycle": 1101,
+          "exp_half_relaxation_cycle": 1102,
+          "sigma_m_rmse_1001_1400": 33.2260937819532,
+          "sigma_m_bias_1001_1400": 22.11015783490617
+        },
+        "spot_cycles": {
+          "1": {
+            "model_sa": 194.87910093029436,
+            "model_sm": -0.01900862295491379,
+            "exp_sa": 179.72084,
+            "exp_sm": 4.727159999999998
+          },
+          "99": {
+            "model_sa": 194.99219458854952,
+            "model_sm": -0.00039837162476885624,
+            "exp_sa": 177.894455,
+            "exp_sm": 13.325434999999999
+          },
+          "100": {
+            "model_sa": 194.99227283287294,
+            "model_sm": -0.00039830461798828765,
+            "exp_sa": 175.51435,
+            "exp_sm": 15.630809999999997
+          },
+          "101": {
+            "model_sa": 280.97472277884776,
+            "model_sm": 5.69278879043884,
+            "exp_sa": 263.09029499999997,
+            "exp_sm": 33.47077499999999
+          },
+          "1000": {
+            "model_sa": 488.673761203009,
+            "model_sm": 0.35728880264488794,
+            "exp_sa": 447.999325,
+            "exp_sm": -4.082854999999995
+          },
+          "1001": {
+            "model_sa": 195.00000000587067,
+            "model_sm": -215.47556707885536,
+            "exp_sa": 177.59427,
+            "exp_sm": -213.1196
+          },
+          "1002": {
+            "model_sa": 194.99999999999997,
+            "model_sm": -201.89817556470828,
+            "exp_sa": 177.70637000000002,
+            "exp_sm": -204.14174
+          },
+          "1100": {
+            "model_sa": 195.0,
+            "model_sm": -182.37287737269907,
+            "exp_sa": 179.201245,
+            "exp_sm": -175.859885
+          },
+          "1101": {
+            "model_sa": 334.894083611355,
+            "model_sm": -84.77860975003325,
+            "exp_sa": 303.05065,
+            "exp_sm": -111.64914999999999
+          },
+          "1150": {
+            "model_sa": 329.07633185159676,
+            "model_sm": -12.995934224770792,
+            "exp_sa": 304.219585,
+            "exp_sm": -75.86140499999999
+          },
+          "1200": {
+            "model_sa": 328.8718519882035,
+            "model_sm": -12.119456662238605,
+            "exp_sa": 303.708535,
+            "exp_sm": -73.46166500000001
+          },
+          "1300": {
+            "model_sa": 376.55470105962615,
+            "model_sm": -3.9797078242329746,
+            "exp_sa": 359.87838999999997,
+            "exp_sm": -22.121430000000004
+          },
+          "1350": {
+            "model_sa": 406.8802543935726,
+            "model_sm": -1.1652939604042274,
+            "exp_sa": 383.085175,
+            "exp_sm": -7.97213499999998
+          },
+          "1400": {
+            "model_sa": 406.2680879903344,
+            "model_sm": -1.0666747268525683,
+            "exp_sa": 375.796995,
+            "exp_sm": -6.845124999999996
+          }
+        },
+        "per_step": [
+          {
+            "block": 1,
+            "cycles": "1-100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 16.82292511769995,
+              "bias_MPa": 16.817249695958264,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 12.645679121475176,
+              "bias_MPa": -12.5754975959896,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              4.727159999999998,
+              15.630809999999997
+            ],
+            "model_sigma_m_first_last": [
+              -0.01900862295491379,
+              -0.00039830461798828765
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "101-200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 39.0660296477838,
+              "bias_MPa": 38.956015204574676,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 21.80611605931687,
+              "bias_MPa": -21.667202996043688,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              33.47077499999999,
+              19.248575000000017
+            ],
+            "model_sigma_m_first_last": [
+              5.69278879043884,
+              -0.004763121989668662
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "201-300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 48.242260264380114,
+              "bias_MPa": 48.111865089612635,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 7.868080536263,
+              "bias_MPa": -7.764164371768528,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              14.636124999999993,
+              6.656080000000003
+            ],
+            "model_sigma_m_first_last": [
+              4.811606267917568,
+              -0.0905484601002513
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "301-400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 57.89430031899447,
+              "bias_MPa": 57.82849532569621,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.306358012252206,
+              "bias_MPa": -2.195503331498114,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              5.342410000000001,
+              1.7719549999999913
+            ],
+            "model_sigma_m_first_last": [
+              3.846278040849313,
+              -0.004732919688507309
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "401-500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 67.56827753527088,
+              "bias_MPa": 67.53728536692296,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 0.4525159308538449,
+              "bias_MPa": -0.03449274447007866,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              1.4093000000000018,
+              -0.374494999999996
+            ],
+            "model_sigma_m_first_last": [
+              2.9127970409005286,
+              0.01869953201102703
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "501-600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 74.22903633852555,
+              "bias_MPa": 74.22299700703884,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.2944766929570597,
+              "bias_MPa": 2.2567350266640926,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -1.5490600000000256,
+              -1.830964999999992
+            ],
+            "model_sigma_m_first_last": [
+              2.819952605085689,
+              0.35179313648285415
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "601-700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 73.96000323856471,
+              "bias_MPa": 73.92616492759939,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.4023220916436476,
+              "bias_MPa": 2.356976219906635,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.015164999999996,
+              -1.558684999999997
+            ],
+            "model_sigma_m_first_last": [
+              1.8860368866032218,
+              -0.15924836164211342
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "701-800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 68.43135819742041,
+              "bias_MPa": 68.35762977593805,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 2.886346380164812,
+              "bias_MPa": 2.853730946642476,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.50403,
+              -3.5447049999999933
+            ],
+            "model_sigma_m_first_last": [
+              1.4320894003995477,
+              -0.05736684757701482
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "801-900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 58.348448898681156,
+              "bias_MPa": 58.18471893492513,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.9401015356390254,
+              "bias_MPa": 3.9123441440027547,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.619065000000006,
+              -3.1600500000000125
+            ],
+            "model_sigma_m_first_last": [
+              1.8272328754871694,
+              0.1109843936085042
+            ]
+          },
+          {
+            "block": 1,
+            "cycles": "901-1000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 46.293458784102654,
+              "bias_MPa": 46.0602226442971,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.415123595989122,
+              "bias_MPa": 4.39030839711352,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.7209000000000003,
+              -4.082854999999995
+            ],
+            "model_sigma_m_first_last": [
+              1.5911013679739767,
+              0.35728880264488794
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1001-1100",
+            "eps_a_nominal_pct": 0.1,
+            "amplitude": {
+              "rmse_MPa": 16.579247802768048,
+              "bias_MPa": 16.57468475005871,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.288432750172404,
+              "bias_MPa": -2.7100472307760493,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -213.1196,
+              -175.859885
+            ],
+            "model_sigma_m_first_last": [
+              -215.47556707885536,
+              -182.37287737269907
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1101-1200",
+            "eps_a_nominal_pct": 0.2,
+            "amplitude": {
+              "rmse_MPa": 24.991542138546674,
+              "bias_MPa": 24.980415224097204,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 62.19205487359388,
+              "bias_MPa": 62.04962787897424,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -111.64914999999999,
+              -73.46166500000001
+            ],
+            "model_sigma_m_first_last": [
+              -84.77860975003325,
+              -12.119456662238605
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1201-1300",
+            "eps_a_nominal_pct": 0.3,
+            "amplitude": {
+              "rmse_MPa": 11.383345461664865,
+              "bias_MPa": 10.87334877341528,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 21.47177520501392,
+              "bias_MPa": 21.104136646168904,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -51.195009999999996,
+              -22.121430000000004
+            ],
+            "model_sigma_m_first_last": [
+              -10.39961027792387,
+              -3.9797078242329746
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1301-1400",
+            "eps_a_nominal_pct": 0.4,
+            "amplitude": {
+              "rmse_MPa": 23.965666486420684,
+              "bias_MPa": 23.32884262464067,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 8.283342122662967,
+              "bias_MPa": 7.996914045257579,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -18.412169999999975,
+              -6.845124999999996
+            ],
+            "model_sigma_m_first_last": [
+              0.9200684921972595,
+              -1.0666747268525683
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1401-1500",
+            "eps_a_nominal_pct": 0.5,
+            "amplitude": {
+              "rmse_MPa": 39.833911728034174,
+              "bias_MPa": 39.65999236316145,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.615509829316849,
+              "bias_MPa": 4.530608431462538,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -6.910214999999994,
+              -3.4420499999999947
+            ],
+            "model_sigma_m_first_last": [
+              2.0164499601549437,
+              -0.23012569051942933
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1501-1600",
+            "eps_a_nominal_pct": 0.6,
+            "amplitude": {
+              "rmse_MPa": 51.25439277415116,
+              "bias_MPa": 51.22991059144757,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.919226738196001,
+              "bias_MPa": 3.8825401756343196,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.367085000000003,
+              -4.2105849999999805
+            ],
+            "model_sigma_m_first_last": [
+              2.4131571938173124,
+              0.10126470637445095
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1601-1700",
+            "eps_a_nominal_pct": 0.7,
+            "amplitude": {
+              "rmse_MPa": 55.0013627411436,
+              "bias_MPa": 54.99059294233802,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.608127754959455,
+              "bias_MPa": 3.570344478953857,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.653365000000008,
+              -2.1447900000000004
+            ],
+            "model_sigma_m_first_last": [
+              1.799696838880493,
+              0.11496100117491892
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1701-1800",
+            "eps_a_nominal_pct": 0.8,
+            "amplitude": {
+              "rmse_MPa": 52.68562883312966,
+              "bias_MPa": 52.61474396608439,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 3.4890763661152726,
+              "bias_MPa": 3.456078914096681,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -2.815640000000002,
+              -3.1128400000000056
+            ],
+            "model_sigma_m_first_last": [
+              2.256496346650522,
+              -0.14019313716823945
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1801-1900",
+            "eps_a_nominal_pct": 0.9,
+            "amplitude": {
+              "rmse_MPa": 45.59825514713508,
+              "bias_MPa": 45.44638647021179,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.251806782041038,
+              "bias_MPa": 4.2027699444480335,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -3.4812200000000075,
+              -4.3710900000000095
+            ],
+            "model_sigma_m_first_last": [
+              1.8011235956548433,
+              0.13590846351118557
+            ]
+          },
+          {
+            "block": 2,
+            "cycles": "1901-2000",
+            "eps_a_nominal_pct": 1.0,
+            "amplitude": {
+              "rmse_MPa": 35.165284779528356,
+              "bias_MPa": 34.93294761567845,
+              "n_cycles": 100
+            },
+            "mean_stress": {
+              "rmse_MPa": 4.621050555343015,
+              "bias_MPa": 4.580817797690681,
+              "n_cycles": 100
+            },
+            "exp_sigma_m_first_last": [
+              -4.501159999999999,
+              -4.8361500000000035
+            ],
+            "model_sigma_m_first_last": [
+              1.5922081623803592,
+              -0.33645336127645464
+            ]
+          }
+        ],
+        "model_time_at_cycle_1000_s": 5497.5,
+        "model_time_at_cycle_2000_s": 10997.5
+      }
+    }
+  },
+  "trans_tension_flagged_cycles": {
+    "readme": "variable_amplitude/readme.txt: 'in the test variable_0_1_1_trans_tension the stress was calculated wrong in the first 100 cycles and corrected afterwads'; 'the small discontinuity in the stress signal at cycle 100 can occur from the correction'",
+    "handling": "values used as published; Block 1 metrics reported over cycles 1-1000 (flagged cycles included) and 101-1000 (flagged cycles excluded); all-cycle metrics over 1-2000 and 101-2000; the flagged window 1-100 is also reported alone",
+    "experimental_check": {
+      "1-100": {
+        "trans_comp_sigma_a_mean": 175.54382495000002,
+        "trans_tension_sigma_a_mean": 178.15940620000003,
+        "trans_comp_sigma_m_mean": 15.805595049999999,
+        "trans_tension_sigma_m_mean": 12.574998099999998
+      },
+      "101-200": {
+        "trans_comp_sigma_a_mean": 259.4148173000001,
+        "trans_tension_sigma_a_mean": 263.6016134999999,
+        "trans_comp_sigma_m_mean": 22.236939699999994,
+        "trans_tension_sigma_m_mean": 21.778185600000008
+      },
+      "sigma_a_cycles_99_100_101_102": {
+        "compression_transition": [
+          175.51952,
+          175.677525,
+          256.302595,
+          263.242065
+        ],
+        "tension_transition": [
+          177.894455,
+          175.51435,
+          263.09029499999997,
+          266.79916
+        ]
+      }
+    }
+  },
+  "total_elapsed_s": 75.8
+}

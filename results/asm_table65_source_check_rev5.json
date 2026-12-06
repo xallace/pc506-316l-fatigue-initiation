@@ -1,0 +1,78 @@
+{
+  "script": "src/pc506_revision5_asm_source_rows.py",
+  "citation": "S. S. Manson & G. R. Halford, Fatigue and Durability of Structural Materials, ASM International (2006), Ch. 6 'Cumulative Fatigue Damage', Table 6.5, p. 150, DOI 10.31399/asm.tb.fdsm.t69870123",
+  "code_values": {
+    "rows": [
+      {
+        "test": 1,
+        "n1": 10,
+        "delta_eps2_pct": 0.84,
+        "n2": 9461
+      },
+      {
+        "test": 2,
+        "n1": 22,
+        "delta_eps2_pct": 0.84,
+        "n2": 7812
+      },
+      {
+        "test": 3,
+        "n1": 25,
+        "delta_eps2_pct": 0.84,
+        "n2": 14440
+      },
+      {
+        "test": 4,
+        "n1": 35,
+        "delta_eps2_pct": 0.84,
+        "n2": 9645
+      },
+      {
+        "test": 5,
+        "n1": 46,
+        "delta_eps2_pct": 0.84,
+        "n2": 7120
+      },
+      {
+        "test": 6,
+        "n1": 70,
+        "delta_eps2_pct": 0.87,
+        "n2": 5481
+      },
+      {
+        "test": 7,
+        "n1": 10,
+        "delta_eps2_pct": 0.99,
+        "n2": 5438
+      },
+      {
+        "test": 8,
+        "n1": 35,
+        "delta_eps2_pct": 1.17,
+        "n2": 1899
+      },
+      {
+        "test": 9,
+        "n1": 70,
+        "delta_eps2_pct": 1.4,
+        "n2": 576
+      }
+    ],
+    "anchors": {
+      "4.25": 100.0,
+      "0.84": 15000.0
+    },
+    "delta_eps1_pct": 4.25,
+    "endpoint_as_used": "specimen failure life n2 under total-strain control as used by the code (cycles); the simulated quantity is the grain-level energy-threshold crossing N_g,th (KM rank 24 of 48), a different endpoint"
+  },
+  "access_check": {
+    "date": "2026-12-06",
+    "official_pdf": "https://dl.asminternational.org/handbooks/monograph/chapter-pdf/563465/t69870123.pdf",
+    "direct_download": "HTTP 403",
+    "browser": "dl.asminternational.org chapter page for DOI 10.31399/asm.tb.fdsm.t69870123 (book 'Fatigue and Durability of Structural Materials', Manson & Halford, 2006, Ch. 6, pp. 123-156): 'You do not currently have access to this chapter. Sign in'; the PDF link returns the same sign-in page",
+    "other_sources_checked": [
+      "NASA TM-87325 (Manson & Halford, Re-examination of cumulative fatigue damage analysis, 1986; NTRS 19860018208, public): the text layer of the NTRS scan contains none of '304', 'stainless', '4.25', '0.84', '9461', '15000'"
+    ],
+    "result": "not verified: neither the official chapter PDF nor an original test record was accessible, so the 9 rows, the two CA anchors and the failure criterion are still the values transcribed into the code at commit 9aca944"
+  }
+}

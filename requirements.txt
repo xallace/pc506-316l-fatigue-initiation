@@ -1,5 +1,5 @@
 numpy>=1.24
 matplotlib>=3.7
 # pandas is only imported by the superseded Revision-3 script src/pc506_revision3_v3_and_304.py;
-# the Revision-4 scripts use the standard library csv module instead.
+# the Revision-4 and Revision-5 scripts use the standard library csv module instead.
 pandas>=2.0

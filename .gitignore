@@ -7,3 +7,5 @@ Thumbs.db
 *.zip
 opara830_cycle_summary.csv
 opara830_cycle_summary.csv.gz
+# source PDFs (e.g. the ASM chapter) are never committed
+*.pdf
