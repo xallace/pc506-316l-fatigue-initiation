@@ -277,9 +277,11 @@ def t_cal(d):
     def freeze_cell(k):
         c = cf[k]
         res = [f for f in c["files"] if f.startswith("results/")]
+        n = c["n_commits"]
+        hist = ("file unchanged since (one committed version)" if n == 1 else
+                f"parameter values identical in all {n} committed versions of the file")
         return (f"`{c['commit']}`, {c['date']}; the same commit already contains {', '.join('`' + r + '`' for r in res)}; "
-                f"parameter values identical in all {c['n_commits']} committed version(s) of the file up to Revision-4: "
-                f"{'yes' if c['unchanged'] else 'NO'}")
+                f"{hist} (git history): {'yes' if c['unchanged'] else 'NO'}")
 
     rows = [
         ["v2, stress-controlled 316L (`src/pc506_316l_model.py`, G = 120, seed 2026)",
@@ -868,9 +870,10 @@ def build_issue_body(d, live, commit):
         "2. **Calibration audit and scope of the fixed-parameter claim.**",
         "",
         b["T_CAL"], "",
-        "3. **Stress-controlled SVE (G = 120, seed 2026): substep and jump refinement on common horizons.** Rules "
-        "R1–R4 and censoring bounds are defined in report Section 4.",
+        "3. **Stress-controlled SVE (G = 120, seed 2026): substep and jump refinement on common horizons** (all "
+        "horizons and the jumped families: report Section 4).",
         "",
+        b["RULES"], "",
         b["T_REF_EXACT"], "", b["T_REF_JX"], "",
         "4. **ASM Table 6.5 (304 SS): cross-endpoint sequence diagnostics.** " + b["P_ASM_SRC"],
         "",
@@ -917,7 +920,8 @@ def build_issue_body(d, live, commit):
               .replace("(report Sections 2.3 and 4)", "(report Sections 5 and 6.3)"))
              if ln.startswith("- **Determinism") else ln for ln in notes]
     src_note = ("- **ASM Table 6.5 source status (Revision-5):** the official chapter PDF was not accessible "
-                "(ASM Digital Library: no access without subscription, checked 2026-12-06), so the nine rows, both CA "
+                "(ASM Digital Library chapter page: \"You do not currently have access to this chapter\", checked "
+                "2026-12-06), so the nine rows, both CA "
                 "anchors and the failure criterion are not verified against the printed table; see "
                 "`results/asm_table65_source_check_rev5.json`.")
     if "pdf_check" not in d.src and not any(ln.startswith("- **ASM Table 6.5 source status") for ln in notes):
