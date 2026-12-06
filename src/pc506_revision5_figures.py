@@ -218,7 +218,8 @@ def fig_strain_controlled():
     ax.set_ylabel("cross-endpoint ratio (KM rank 24 of 48)")
     ax.set_title("(d) ASM Table 6.5, 304 SS: cross-endpoint sequence diagnostics\n"
                  "(model: grain energy threshold; experiment: specimen failure; not the same endpoint)", fontsize=9)
-    status = ("rows verified against Table 6.5" if src.get("pdf_check", {}).get("all_identical")
+    status = ("Table 6.5 rows and CA anchors checked against the ASM Ch. 6 PDF, p. 150 "
+              f"({src['pdf_check']['values_read']['checked_on']})" if src.get("pdf_check", {}).get("all_identical")
               else "rows, anchors and failure criterion not verified against Table 6.5 (no access, "
                    f"{src['access_check']['date']})")
     ax.text(0.99, 0.84, status, transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED)

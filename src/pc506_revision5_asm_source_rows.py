@@ -10,12 +10,14 @@ src/pc506_revision4_asm304.py), so the CSV cannot drift from what was simulated.
 
 Verification against the official chapter PDF (DOI 10.31399/asm.tb.fdsm.t69870123, p. 150):
   python src/pc506_revision5_asm_source_rows.py --pdf-values <file.json>
-  with <file.json> = {"checked_on": "YYYY-MM-DD", "pdf_sha256": "...", "page": 150,
-                      "rows": {"1": {"n1": 10, "delta_eps1_pct": 4.25, "delta_eps2_pct": 0.84, "n2": 9461}, ...},
+  with <file.json> = {"checked_on": "YYYY-MM-DD", "checked_by": "...", "page": 150, "pdf_page": 28,
+                      "delta_eps1_pct": 4.25,
+                      "rows": {"1": {"n1": 10, "delta_eps2_pct": 0.84, "n2": 9461}, ...},
                       "anchors": {"4.25": 100, "0.84": 15000},
-                      "failure_criterion": "<wording of the table/text>"}
-  (values read off the PDF by a person; the PDF itself is not committed). Every value is then compared with
-  the code value and the result is written to the CSV column source_check and to the JSON.
+                      "failure_criterion": "...", "table_source": "..."}
+  (values read off the PDF by a person; the PDF itself is not committed; data/asm_table65_pdf_values.json is the
+  record used in Revision-5). Every value is then compared with the code value and the result is written to the
+  CSV column source_check and to the JSON.
 Without --pdf-values the script records the access check of Revision-5 (no PDF access, see ACCESS_CHECK).
 """
 
@@ -39,7 +41,7 @@ CSV_OUT = os.path.join(RES_DIR, "asm_table65_source_rows.csv")
 JSON_OUT = os.path.join(RES_DIR, "asm_table65_source_check_rev5.json")
 CITATION = a4.CITATION
 PDF_URL = "https://dl.asminternational.org/handbooks/monograph/chapter-pdf/563465/t69870123.pdf"
-ENDPOINT_CODE = ("specimen failure life n2 under total-strain control as used by the code (cycles); the simulated "
+ENDPOINT_CODE = ("cycles to specimen failure under total-strain control (Table 6.5 endpoint); the simulated "
                  "quantity is the grain-level energy-threshold crossing N_g,th (KM rank 24 of 48), a different endpoint")
 ACCESS_CHECK = {
     "date": "2026-12-06",
@@ -86,22 +88,30 @@ def main():
     if args.pdf_values:
         with open(args.pdf_values, encoding="utf-8") as f:
             pv = json.load(f)
+        if set(pv["rows"]) != {str(r["test"]) for r in rows}:
+            sys.exit(f"--pdf-values must list exactly the tests {[r['test'] for r in rows]}")
         mism = []
+        if float(pv["delta_eps1_pct"]) != a4.EPS1_PCT:
+            mism.append({"field": "delta_eps1_pct", "code": a4.EPS1_PCT, "pdf": pv["delta_eps1_pct"]})
         for r in rows:
             p = pv["rows"][str(r["test"])]
-            for key_code, key_pdf in (("n1", "n1"), ("delta_eps2_pct", "delta_eps2_pct"), ("n2", "n2")):
-                if float(p[key_pdf]) != float(r[key_code]):
-                    mism.append({"test": r["test"], "field": key_code, "code": r[key_code], "pdf": p[key_pdf]})
-            if float(p["delta_eps1_pct"]) != a4.EPS1_PCT:
-                mism.append({"test": r["test"], "field": "delta_eps1_pct", "code": a4.EPS1_PCT,
-                             "pdf": p["delta_eps1_pct"]})
-            bad = [m for m in mism if m["test"] == r["test"]]
-            per_row_status[r["test"]] = (f"verified against the official PDF p. {pv['page']} on {pv['checked_on']}: "
-                                         + ("identical" if not bad else "MISMATCH " + json.dumps(bad)))
+            for key in ("n1", "delta_eps2_pct", "n2"):
+                if float(p[key]) != float(r[key]):
+                    mism.append({"test": r["test"], "field": key, "code": r[key], "pdf": p[key]})
         for k, v in anchors.items():
             if float(pv["anchors"][k]) != float(v):
                 mism.append({"anchor": k, "code": v, "pdf": pv["anchors"][k]})
-        record["pdf_check"] = {"values_read": pv, "mismatches": mism, "all_identical": not mism}
+        where = (f"official ASM Ch. 6 PDF, p. {pv['page']} (PDF page {pv['pdf_page']}), read by {pv['checked_by']} "
+                 f"on {pv['checked_on']}")
+        for r in rows:
+            bad = [m for m in mism if m.get("test") == r["test"] or "test" not in m]
+            per_row_status[r["test"]] = (f"verified against the {where}: " +
+                                         ("identical to the code values" if not bad else "MISMATCH " + json.dumps(bad)))
+        record["pdf_check"] = {"values_read": pv, "compared_with": "code values (table65 literal and anchor constants)",
+                               "mismatches": mism, "all_identical": not mism}
+        record["access_check"] = dict(ACCESS_CHECK, result=(
+            "automated download by Claude not possible (HTTP 403 / sign-in page); the values were read off the "
+            f"official PDF by {pv['checked_by']} on {pv['checked_on']} and compared automatically, see pdf_check"))
     with open(CSV_OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["test", "n1", "delta_eps1_pct", "delta_eps2_pct", "n2_exp_failure", "N1_CA_exp", "N2_CA_exp",

@@ -303,8 +303,10 @@ def t_cal(d):
          f"{f1(ca['physical']['vs_RO_d05']['rmse_MPa'])} MPa (bias {s1(ca['physical']['vs_RO_d05']['bias_MPa'])}) vs. "
          f"R–O, {f1(ca['physical']['vs_opara830_ca']['rmse_MPa'])} MPa vs. OPARA-830 CA (Section 2.1)"],
         ["v3, strain-controlled 304 SS (`run_asm_table65_benchmark()`, G = 48, seed 2026)",
-         "ASM Table 6.5 anchors as used by the code: Δε = 4.25 % → N = 100 (fit target) and Δε = 0.84 % → N = 15,000 "
-         "(check only); not verified against the chapter (Section 5)",
+         "ASM Ch. 6, Table 6.5 (p. 150) anchors: Δε = 4.25 % → N = 100 cycles to failure (fit target) and Δε = 0.84 % "
+         "→ N = 15,000 (check only); " + ("checked against the chapter PDF, identical (Section 5)"
+                                          if d.src.get("pdf_check", {}).get("all_identical")
+                                          else "not verified against the chapter (Section 5)"),
          f"all v3 316L values kept except τ0 (46 → 52 MPa, set by hand, no source recorded) and G_c: one-point "
          f"scaling of the start value {gc_start(v304)} J/m² by 100/N50,model(4.25 %) at run "
          f"time → {fp(v304['parameters']['G_c'])} J/m²",
@@ -578,11 +580,21 @@ def p_asm_src(d):
     if "pdf_check" in d.src:
         pc = d.src["pdf_check"]
         pv = pc["values_read"]
-        return (f"Verified against the official ASM chapter PDF, p. {pv['page']}, on {pv['checked_on']} "
-                f"(`src/pc506_revision5_asm_source_rows.py --pdf-values`): "
-                + ("all 9 rows and both CA anchors identical to the code values" if pc["all_identical"] else
-                   f"mismatches: {json.dumps(pc['mismatches'])}") +
-                f"; failure criterion as printed: \"{pv['failure_criterion']}\".")
+        res = ("all 9 rows (n1, Δε2, n2), Δε1 = 4.25 % and both CA anchors (4.25 % → 100, 0.84 % → 15,000 cycles) "
+               "are identical to the values used by the code" if pc["all_identical"] else
+               f"**mismatches**: {json.dumps(pc['mismatches'])}")
+        return (
+            "Source check of the nine comparator rows, both CA anchors and the experimental failure criterion "
+            "(`src/pc506_revision5_asm_source_rows.py --pdf-values data/asm_table65_pdf_values.json` → "
+            "`results/asm_table65_source_rows.csv`, `results/asm_table65_source_check_rev5.json`): the values of "
+            f"Table 6.5 were read off the official chapter PDF ({pv['official_pdf']}, DOI "
+            f"`10.31399/asm.tb.fdsm.t69870123`, p. {pv['page']} = PDF page {pv['pdf_page']}; table source "
+            f"{pv['table_source']}) by the submitter on {pv['checked_on']} and compared automatically with the code: "
+            f"{res}. Failure criterion: cycles to failure, i.e. macroscopic specimen failure (heading: Δε1 = 4.25 % → "
+            "failure at N1 = 100 cycles, Δε2 = 0.84 % → N2 = 15,000 cycles), not a 50 µm crack endpoint. The PDF "
+            f"itself is not redistributed; an automated download was not possible ({ac['direct_download']}, sign-in "
+            "page), so the comparison rests on the values read off by the submitter, recorded in "
+            "`data/asm_table65_pdf_values.json`.")
     return (
         "Source check of the nine comparator rows, both CA anchors and the experimental failure criterion "
         f"(`src/pc506_revision5_asm_source_rows.py` → `results/asm_table65_source_rows.csv`, "
@@ -774,7 +786,7 @@ def build_report(d, carried):
         "#   optional: --zips <folder with OPARA-830 constant_amplitude.zip> rebuilds data/opara830_ca_reversals_c1-250.csv",
         "python src/pc506_revision5_calibration_audit.py     # Point 2 -> results/calibration_audit_rev5.json (reads git history if present)",
         "python src/pc506_revision5_refinement_horizons.py   # Point 3 -> results/rev5_refinement_horizons.json, results/per_grain_events_rev5.csv",
-        "python src/pc506_revision5_asm_source_rows.py       # Point 4 -> results/asm_table65_source_rows.csv, results/asm_table65_source_check_rev5.json",
+        "python src/pc506_revision5_asm_source_rows.py --pdf-values data/asm_table65_pdf_values.json   # Point 4 -> results/asm_table65_source_rows.csv, results/asm_table65_source_check_rev5.json",
         "python src/pc506_revision5_figures.py               # both figures",
         "python src/pc506_revision5_build_docs.py --check    # every table in report and README matches the JSON files",
         "```", "",
@@ -809,7 +821,7 @@ def build_readme(d):
         "| 1 | Physical time basis dt = \\|Δε\\|/ε̇ with the reported test rate ε̇ = 4·10⁻³ 1/s for the CA checks and both OPARA-830 transitions; old convention reproduced exactly; flagged `trans_tension` cycles 1–100 used as published and reported with and without | `src/pc506_revision5_time_basis.py`, `results/rev5_time_basis_opara830.json`, `results/v3_reversal_stresses_rev5.csv`, `data/opara830_ca_reversals_c1-250.csv` |",
         "| 2 | Closed CA calibration audit of v2 316L, v3 316L and v3 304 SS: targets with source, procedure, freeze commit from git history, full parameter lists, 316L → 304 changes | `src/pc506_revision5_calibration_audit.py`, `results/calibration_audit_rev5.json` |",
         "| 3 | Substep (n_sub 16/32/64) and jump (tol 0.060/0.025/0.010, exact) refinement separately on common horizons 10⁴–3×10⁶; matched cohorts, censoring bounds, seed and eligibility rule with every effect | `src/pc506_revision5_refinement_horizons.py`, `results/rev5_refinement_horizons.json`, `results/per_grain_events_rev5.csv` |",
-        "| 4 | ASM Table 6.5 source check recorded (official chapter not accessible); normalized 304 ratios labelled as cross-endpoint sequence diagnostics | `src/pc506_revision5_asm_source_rows.py`, `results/asm_table65_source_rows.csv`, `results/asm_table65_source_check_rev5.json` |",
+        "| 4 | ASM Table 6.5: 9 rows, both CA anchors and the failure criterion compared with the official chapter PDF (p. 150, values read off by the submitter); normalized 304 ratios labelled as cross-endpoint sequence diagnostics | `src/pc506_revision5_asm_source_rows.py`, `data/asm_table65_pdf_values.json`, `results/asm_table65_source_rows.csv`, `results/asm_table65_source_check_rev5.json` |",
         "",
         "### OPARA-830, corresponding strain reversals, physical vs. Revision-4 time basis",
         "",
@@ -834,7 +846,7 @@ def build_readme(d):
         "python src/pc506_revision5_time_basis.py",
         "python src/pc506_revision5_calibration_audit.py",
         "python src/pc506_revision5_refinement_horizons.py",
-        "python src/pc506_revision5_asm_source_rows.py",
+        "python src/pc506_revision5_asm_source_rows.py --pdf-values data/asm_table65_pdf_values.json",
         "python src/pc506_revision5_figures.py",
         "python src/pc506_revision5_build_docs.py --check",
         "```",

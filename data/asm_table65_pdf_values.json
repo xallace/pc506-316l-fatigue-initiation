@@ -1,0 +1,25 @@
+{
+  "description": "Values of Table 6.5 read off the official ASM chapter PDF by the submitter; input of src/pc506_revision5_asm_source_rows.py --pdf-values. The PDF itself is not part of this repository.",
+  "source": "S. S. Manson & G. R. Halford, Fatigue and Durability of Structural Materials, ASM International (2006), Ch. 6 'Cumulative Fatigue Damage', DOI 10.31399/asm.tb.fdsm.t69870123",
+  "official_pdf": "https://dl.asminternational.org/handbooks/monograph/chapter-pdf/563465/t69870123.pdf",
+  "checked_on": "2026-12-06",
+  "checked_by": "Walter Lehn (submitter)",
+  "page": 150,
+  "pdf_page": 28,
+  "table": "Table 6.5",
+  "table_source": "Ref 6.22 of the chapter",
+  "failure_criterion": "cycles to failure: table heading gives delta_eps1 = 4.25 % -> failure at N1 = 100 cycles and delta_eps2 = 0.84 % -> N2 = 15,000 cycles; macroscopic specimen failure, no 50 um crack endpoint",
+  "delta_eps1_pct": 4.25,
+  "anchors": {"4.25": 100, "0.84": 15000},
+  "rows": {
+    "1": {"n1": 10, "delta_eps2_pct": 0.84, "n2": 9461},
+    "2": {"n1": 22, "delta_eps2_pct": 0.84, "n2": 7812},
+    "3": {"n1": 25, "delta_eps2_pct": 0.84, "n2": 14440},
+    "4": {"n1": 35, "delta_eps2_pct": 0.84, "n2": 9645},
+    "5": {"n1": 46, "delta_eps2_pct": 0.84, "n2": 7120},
+    "6": {"n1": 70, "delta_eps2_pct": 0.87, "n2": 5481},
+    "7": {"n1": 10, "delta_eps2_pct": 0.99, "n2": 5438},
+    "8": {"n1": 35, "delta_eps2_pct": 1.17, "n2": 1899},
+    "9": {"n1": 70, "delta_eps2_pct": 1.40, "n2": 576}
+  }
+}
